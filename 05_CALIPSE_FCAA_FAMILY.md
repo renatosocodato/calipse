@@ -1,5 +1,7 @@
 # Calibration in Peak-Normalized Spectral Exclusion
 
+> Historical family derivation. The [current paper](technometrics/manuscript.md) and [proof supplement](technometrics/supplement.md) establish attainment at the upper end of the original four-reading bracket under the reference uniform error laws. The shared figure files show the current results.
+
 ## Abstract
 
 Peak normalization can make a continuous relaxation spectrum indistinguishable from a finite-mode response even with an independent equilibrium calibration. For $2n$ readings under a common multiplicative noise law and independent calibration, we show that ratios and calibration together cannot exclude an $n$-mode rival with power above the false-exclusion ceiling. Retaining the observed peak recovers power determined by the plateau gap to an absolute-trace match. We derive exact power for noiseless traces and bounds under relative trace error, controlling risk over the composite null. In an analytic half-order creep example with relative reading error bounded by 0.01%, retaining the peak raises optimal four-reading power from 5% to 42.62–43.49% under additive uniform calibration of half-width 25% of the target plateau. Five ratios attain full power at this reading tolerance. Comparing three calibration laws yields specifications for 80% power.

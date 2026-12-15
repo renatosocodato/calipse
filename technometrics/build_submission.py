@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUTPUT = ROOT / "output" / "technometrics"
 FIGURES = ("peak_information", "calibration_power", "design_limits")
-RELEASE = "v1.4.0"
+RELEASE = "v1.4.1"
 IDENTIFYING = re.compile(r"socodato|FCAA-D-|moment-margin", re.I)
 
 
@@ -45,12 +45,13 @@ def main_body(source):
         raise ValueError("A keyword repeats wording in the title")
     body = "## 1. Introduction" + body
     body = body.split("\n## References\n", 1)[0]
-    floats = re.compile(r"^!\[[^\n]*\]\((figures/[a-z_]+\.pdf)\)\n\n\*Figure (\d+)\. (.+)\*$", re.M)
+    # Markdown previews use PNG from the repository. LaTeX embeds the vector PDFs from the ZIP.
+    floats = re.compile(r"^!\[[^\n]*\]\(\.\./(figures/[a-z_]+)\.png\)\n\n\*Figure (\d+)\. (.+)\*$", re.M)
 
     def format_float(match):
         caption = latex("CaptionText " + match[3]).strip().removeprefix("CaptionText ")
         return (r"\begin{figure}[H]" + "\n" + r"\centering" + "\n"
-                + rf"\includegraphics[width=\linewidth]{{{match[1]}}}" + "\n"
+                + rf"\includegraphics[width=\linewidth]{{{match[1]}.pdf}}" + "\n"
                 + rf"\caption{{{caption}}}" + "\n" + r"\end{figure}")
 
     def float_block(match):
@@ -177,11 +178,13 @@ def build_replication(work):
         "python3 -B plot_peak_information.py\n"
         "python3 -B plot_calibration_power.py\n"
         "python3 -B plot_design_limits.py\n\n"
-        "The verifier recomputes the Figure 1 power bounds and five-reading separation\n"
+        "The verifier reports the conservative fixed cutoff, the observed-box cutoff\n"
+        "and the cutoff attaining the optimum under uniform errors. It checks the three\n"
+        "Hankel minor bounds for the five-reading separation in Section S1.3\n"
         "from the supplied rational reading enclosures. The plots use the supplied\n"
         "certificates. Figure 2 and Figure 3 certificate derivations are in the supplement.\n"
         "The figures directory receives the regenerated PDF and PNG files.\n"
-        "The Supplementary Material gives the derivations and scope of the certificates.\n"
+
     )
     paths = [file.relative_to(rep) for file in rep.iterdir()]
     for path in paths:
@@ -235,8 +238,9 @@ def main():
                 cwd=work, check=True,
             )
             log = (work / f"{stem}.log").read_text()
-            if "Overfull" in log:
-                raise ValueError(f"Content exceeds the layout width in {stem}")
+            for warning in ("Overfull", "Missing character:", "undefined citations", "undefined references"):
+                if warning in log:
+                    raise ValueError(f"{stem} final LaTeX pass reported {warning}")
             if stem.endswith("manuscript-anonymous"):
                 info = subprocess.check_output(["pdfinfo", str(work / f"{stem}.pdf")], text=True)
                 pages = int(re.search(r"^Pages:\s+(\d+)", info, re.M)[1])
@@ -257,6 +261,10 @@ def main():
             shutil.copyfile(file, OUTPUT / file.name)
         sums = "\n".join(f"{hashlib.sha256(file.read_bytes()).hexdigest()}  {file.name}" for file in files)
         (OUTPUT / "SHA256SUMS").write_text(sums + "\n")
+        # Existing reading links must always open the same paper as the review ZIP.
+        reading = ROOT / "output" / "pdf" / "calipse-manuscript.pdf"
+        reading.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(OUTPUT / "calipse-manuscript-anonymous.pdf", reading)
 
 
 if __name__ == "__main__":

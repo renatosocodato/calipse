@@ -127,7 +127,7 @@ def main():
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.533, 0.065),
                ncol=4, frameon=False, handlelength=2.1, columnspacing=1.2)
     fig.legend(handles=[Patch(facecolor="#CBD4DB", edgecolor="none",
-                              label="Deterministic power bounds")],
+                              label="Power bounds with 0.01% reading error")],
                loc="lower center", bbox_to_anchor=(0.533, 0.014), frameon=False,
                handlelength=1.35)
     output = HERE / "figures"

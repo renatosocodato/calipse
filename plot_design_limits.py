@@ -35,13 +35,18 @@ def trace_panel(ax):
     ax.axhline(float(ALPHA), color="#565F68", lw=1, ls=(0, (1.2, 2.2)))
     ax.set(xlim=(0, 0.16), ylim=(0, 0.51),
            xlabel="Trace error half-width (% per reading)",
-           ylabel="Optimal exclusion power", title=r"Trace-error sensitivity, $\kappa=1$")
+           ylabel="Exclusion power bounds", title=r"Trace-error sensitivity, $\kappa=1$")
     ax.set_xticks([0, 0.04, 0.08, 0.12, 0.16], ["0", "0.04", "0.08", "0.12", "0.16"])
     ax.set_yticks([0, 0.05, 0.2, 0.35, 0.5], ["0%", "5%", "20%", "35%", "50%"])
-    ax.annotate("End of Schur\ncertificate",
-                xy=(SCHUR_CORNER_WIDTH_PERCENT, float(ALPHA)), xytext=(0.015, 0.083), fontsize=7.6,
-                arrowprops={"arrowstyle": "-", "color": "#64748B", "lw": 0.7},
-                color="#384653")
+    ax.axvline(SCHUR_CORNER_WIDTH_PERCENT, color="#526373", ls=(0, (3, 2)), lw=0.9)
+    ax.text(SCHUR_CORNER_WIDTH_PERCENT - 0.003, 0.404, "Schur cap reaches A",
+            ha="right", va="top", fontsize=7.4, color="#384653")
+    ax.annotate(f"{lower[2]:.3%}", xy=(x[2], lower[2]), xytext=(-5, -12),
+                textcoords="offset points", ha="right", color="#823800", fontsize=7.5)
+    ax.annotate(f"{lower[3]:.4%}", xy=(0.12, lower[3]), xytext=(-8, 14),
+                textcoords="offset points", ha="right", color="#823800", fontsize=7.5,
+                arrowprops={"arrowstyle": "-", "color": "#823800", "lw": 0.7})
+    ax.scatter([x[1], x[2], x[3]], lower[1:4], color="#A44300", s=9, zorder=4)
     ax.grid(axis="y", color="#E4E9EF", lw=0.55)
 
 
@@ -56,7 +61,7 @@ def precision_panel(ax):
     keys = ("uniform-relative", "uniform-additive", "gaussian-additive")
     for group, case in enumerate(source["cases"]):
         for offset, key, shape, (_, color, _) in zip(
-            (0.19, 0, -0.19), keys, ("o", "s", "D"), LAWS, strict=True
+            (0.24, 0, -0.24), keys, ("o", "s", "D"), LAWS, strict=True
         ):
             bracket = case["threshold_sd_percent_of_target"][key]
             lo, hi = map(float, rounded_precision_interval(bracket))
@@ -64,6 +69,11 @@ def precision_panel(ax):
             ax.plot([lo, hi], [y, y], color=color, lw=1.15)
             ax.plot(lo, y, marker=shape, ms=3.4, mfc=color, mec=color)
             ax.plot(hi, y, marker=shape, ms=3.4, mfc="white", mec=color, mew=0.95)
+            place_left = lo > 11
+            ax.annotate(f"{lo:.2f}–{hi:.2f}", xy=(lo if place_left else hi, y),
+                        xytext=(-6 if place_left else 6, 0), textcoords="offset points",
+                        ha="right" if place_left else "left", va="center", color=color, fontsize=7.3,
+                        bbox={"facecolor": "white", "pad": 0.2, "edgecolor": "none"})
     ax.axvline(8, color="#627181", lw=0.75, ls=(0, (2, 3)), zorder=0)
     ax.text(8.20, 2.31, "8% SD", color="#384653", fontsize=7.6)
     ax.set(xlim=(3.25, 16.4), ylim=(-0.41, 2.52),
@@ -81,8 +91,8 @@ def main():
         "axes.edgecolor": "#64748B", "axes.labelcolor": "#17212A",
         "xtick.color": "#384653", "ytick.color": "#384653",
     })
-    fig, axes = plt.subplots(1, 2, figsize=(7.35, 3.32))
-    fig.subplots_adjust(left=0.09, right=0.983, bottom=0.33, top=0.88, wspace=0.31)
+    fig, axes = plt.subplots(1, 2, figsize=(7.35, 3.65))
+    fig.subplots_adjust(left=0.09, right=0.983, bottom=0.30, top=0.89, wspace=0.31)
     for letter, ax, draw in zip("ab", axes, (trace_panel, precision_panel), strict=True):
         draw(ax)
         ax.text(0, 1.035, letter, transform=ax.transAxes,

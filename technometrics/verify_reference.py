@@ -2,13 +2,16 @@
 
 from fractions import Fraction
 from itertools import product
+from pathlib import Path
+import sys
+
+if Path(__file__).with_name("reference_trace.py").is_file():
+    from reference_trace import step_box
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from certify_family import step_box
 
 from certify_calibration import ALPHA, DELTA, bounds
-
-try:
-    from reference_trace import step_box
-except ModuleNotFoundError:
-    from certify_family import step_box
 
 
 def hankel_minors(ratios):
@@ -26,7 +29,8 @@ def main():
     _, p_cap = bounds([(lo / factor, hi * factor) for lo, hi in four])
     reported_cap = Fraction("0.81189362")
     half_width = Fraction("0.25")
-    cutoff = reported_cap + (1 - 2 * ALPHA) * half_width
+    offset = (1 - 2 * ALPHA) * half_width
+    cutoff = reported_cap + offset
     lower_power = (1 + half_width - cutoff) / (2 * half_width)
     upper_power = ALPHA + (1 - p_lower) / (2 * half_width)
     if not (p_cap <= reported_cap and Fraction("0.4262") <= lower_power
@@ -46,13 +50,19 @@ def main():
     # The Hankel matrix is affine in these ratios, so positive definiteness at
     # every corner certifies positive definiteness throughout the box.
     all_minors = [hankel_minors((0, *corner, 1)) for corner in product(*ratio_box)]
-    if not all(min(minors) > 0 for minors in all_minors):
-        raise ValueError("The five-reading target box is not certified to avoid rank-two Hankel matrices.")
+    floors = (Fraction("0.7451"), Fraction("0.03232"), Fraction("6.57e-12"))
+    for column, floor in zip(zip(*all_minors), floors, strict=True):
+        if min(column) <= floor:
+            raise ValueError("The Hankel minor bounds in Section S1.3 failed verification.")
 
-    print(f"Four readings: cutoff {float(cutoff):.8f} A, power "
-          f"[{float(lower_power):.8f}, {float(upper_power):.8f}].")
-    print("Four readings: the uniform-window condition holds, so optimal power rounds to 43.49%.")
-    print("Five readings: all 16 corners are positive definite at error half-width 0.011875549%.")
+    print(f"Support-based fixed window: cutoff {float(cutoff):.8f} A, "
+          f"target power {float(lower_power):.8f}.")
+    print(f"Observed box: cutoff S(Y) + 0.9 b (here b = {float(half_width):.2f} A), "
+          f"target power at least {float(lower_power):.8f} by box inclusion.")
+    print(f"Prespecified target, uniform errors: cutoff P0 + {float(offset):.3f} A "
+          f"(approximately {float((p_lower + p_upper) / 2 + offset):.8f} A).")
+    print("The window condition holds. Optimal power rounds to 43.49%.")
+    print("Five readings: the three minor bounds hold at all 16 corners at half-width 0.011875549%.")
 
 
 if __name__ == "__main__":

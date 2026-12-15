@@ -76,10 +76,10 @@ def main():
 
     ax = axes[1]
     ax.plot(times_read, [half_order(t) / half_order(4) for t in times_read],
-            color=target_color, lw=0.8, marker="o", ms=5.1, mfc="white")
+            color=target_color, lw=0.8, marker="o", ms=6.2, mfc="white", mew=1.0)
     proportional_means = [rival(t) / plateau for t in times_read]
     ax.scatter(times_read, [mean / max(proportional_means) for mean in proportional_means],
-               color=rival_color, marker="+", s=32, zorder=4)
+               color=rival_color, marker="+", s=20, linewidths=1.0, zorder=4)
     ax.set(xlim=(0.7, 4.3), ylim=(0.72, 1.05), xticks=times_read,
            xlabel="Reading index", ylabel="Mean / peak mean")
 

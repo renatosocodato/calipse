@@ -17,7 +17,7 @@ cd ..
 
 ## Numerical certificates and figures
 
-Run the exact calculations with Python 3.
+Use Python 3.10 or later for the exact calculations.
 
 ```sh
 python3 -B certify_calibration.py | diff -u calibration_certificate.json -
@@ -39,10 +39,10 @@ python3 -B plot_design_limits.py
 python3 -B technometrics/build_submission.py
 ```
 
-The [Technometrics package](output/technometrics) contains the current anonymous manuscript and supplement, their LaTeX sources. Its anonymous replication ZIP verifies the Figure 1 power bounds and five-reading separation directly from rational reading enclosures, then regenerates the three figures. The source and full replay here also reproduce the analytic enclosures and the certificates behind Figures 2 and 3.
+The [Technometrics package](output/technometrics) contains the current anonymous manuscript and supplement, their LaTeX sources. Its anonymous replication ZIP checks the uniform-window margin, reports the three Figure 1 cutoffs and verifies all three Hankel minor bounds at the 16 corners for the fifth reading. It regenerates the three figures. Section S2.4 of the supplement derives the composite-null risk bound from the window and calibration probabilities. The source and full replay here also reproduce the analytic enclosures and the certificates behind Figures 2 and 3.
 
-All inputs are analytic. The power and risk figures apply to the stated measurement laws.
+The final reading records the distinction between the guaranteed and optimal powers. The Lean sources are unchanged from the [v1.4.0 kernel replay](revisao_technometrics/adversaria/kernel_replay.txt). All inputs are analytic. The power and risk figures apply to the stated measurement laws.
 
 ## Cross-check the data sent to the plots
 
-After building Lean, run `python3 -B revisao_lean/alinhamento/verify_figure_bounds.py` from the capsule root. This verifies the Figure 1 power bracket and the Figure 3 noise widths, lower staircase and 18 calibration SD endpoints against the compiled Lean statements. Matplotlib is required to load the plot generators. See the [claim-to-proof map](revisao_lean/alinhamento/CLAIMS.md).
+After building Lean, run `python3 -B revisao_lean/alinhamento/verify_figure_bounds.py` from the capsule root. This verifies the Figure 1 overlap margin and power bounds and the Figure 3 noise widths, lower staircase and 18 calibration SD endpoints against the compiled Lean statements. Matplotlib is required to load the plot generators. See the [claim-to-proof map](revisao_lean/alinhamento/CLAIMS.md).
