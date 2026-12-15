@@ -16,12 +16,12 @@ SCALES = ("0.5", "1", "2")
 CALIBRATION_ERRORS = ("0.1", "0.25", "0.5")
 
 
-def step_box(scale):
+def step_box(scale, count=4):
     """Enclose 1 - exp(kappa² j) erfc(sqrt(kappa² j)) using the FCAA series."""
     pi = 16 * atan_reciprocal(5) - 4 * atan_reciprocal(239)
     sqrt_pi = sqrt_interval(pi)
     readings = []
-    for j in range(1, 5):
+    for j in range(1, count + 1):
         time = scale**2 * j
         erf = 2 * sqrt_interval(I(time)) / sqrt_pi * erf_series(time)
         value = 1 - exp_integer(time) * (1 - erf)

@@ -1,0 +1,37 @@
+{
+  "kappa": "1",
+  "alpha": "1/20",
+  "additive_uniform_calibration_half_width_at_target": "1/4",
+  "range_where_this_certificate_ceases_to_prove_strict_gain": [
+    "0.001377078247",
+    "0.001377229310"
+  ],
+  "not_a_boundary_on_true_optimal_power": true,
+  "finite_cases": [
+    {
+      "relative_trace_error_half_width": "0.0001",
+      "plateau_cap_over_target": "0.811893603078",
+      "lower_additive_uniform_gain": "0.376212793845"
+    },
+    {
+      "relative_trace_error_half_width": "0.001",
+      "plateau_cap_over_target": "0.891851337127",
+      "lower_additive_uniform_gain": "0.216297325746"
+    },
+    {
+      "relative_trace_error_half_width": "0.0025",
+      "plateau_cap_over_target": null,
+      "lower_additive_uniform_gain": "0.000000000000"
+    },
+    {
+      "relative_trace_error_half_width": "0.004",
+      "plateau_cap_over_target": null,
+      "lower_additive_uniform_gain": "0.000000000000"
+    },
+    {
+      "relative_trace_error_half_width": "0.005",
+      "plateau_cap_over_target": null,
+      "lower_additive_uniform_gain": "0.000000000000"
+    }
+  ]
+}

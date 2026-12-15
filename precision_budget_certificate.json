@@ -1,0 +1,59 @@
+{
+  "false_exclusion_ceiling": "1/20",
+  "desired_optimal_power": "4/5",
+  "relative_trace_error_half_width": "1/10000",
+  "bracket_meaning": "At or below the left endpoint the desired power is guaranteed; above the right endpoint it is unattainable under the stated law.",
+  "cases": [
+    {
+      "kappa": "0.5",
+      "threshold_sd_percent_of_target": {
+        "uniform-relative": [
+          "15.369903",
+          "15.675216"
+        ],
+        "uniform-additive": [
+          "12.399152",
+          "12.597088"
+        ],
+        "gaussian-additive": [
+          "12.955668",
+          "13.162487"
+        ]
+      }
+    },
+    {
+      "kappa": "1",
+      "threshold_sd_percent_of_target": {
+        "uniform-relative": [
+          "8.161338",
+          "8.373522"
+        ],
+        "uniform-additive": [
+          "7.240218",
+          "7.406720"
+        ],
+        "gaussian-additive": [
+          "7.565183",
+          "7.739159"
+        ]
+      }
+    },
+    {
+      "kappa": "2",
+      "threshold_sd_percent_of_target": {
+        "uniform-relative": [
+          "4.105756",
+          "4.270075"
+        ],
+        "uniform-additive": [
+          "3.858784",
+          "4.003581"
+        ],
+        "gaussian-additive": [
+          "4.031980",
+          "4.183275"
+        ]
+      }
+    }
+  ]
+}

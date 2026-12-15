@@ -1,0 +1,19 @@
+{
+  "kappa": "1",
+  "readings": 5,
+  "max_relative_trace_error": "1/10000",
+  "normalized_radius_for_one_trace": "2/9999",
+  "certified_null_free_radius": "4/9999",
+  "vertices_checked": 16,
+  "limit_of_positive_definite_box_certificate": [
+    "0.000118753051757",
+    "0.000118756103516"
+  ],
+  "lower_leading_minors_at_vertices": [
+    "0.745250644200760",
+    "0.032478954555417",
+    "0.000013012068320"
+  ],
+  "max_false_exclusion_risk": 0,
+  "power_for_half_order_target": 1
+}
