@@ -1,0 +1,162 @@
+{
+  "false_exclusion_ceiling": "1/20",
+  "relative_trace_error": "1/10000",
+  "calibration_law": "C=P+b*V; V uniform on [-1,1]; b fixed across true plateaus",
+  "half_width_units": "b/A, with A the target plateau",
+  "source": "family_certificate.json",
+  "cases": [
+    {
+      "kappa": "0.5",
+      "optimal_full_power_half_width_threshold_bracket": [
+        "0.169547071023",
+        "0.172253643457"
+      ],
+      "gain_by_target_relative_half_width": {
+        "0.1": {
+          "zero_trace_noise": [
+            "0.950000000000",
+            "0.950000000000"
+          ],
+          "bounded_trace_noise": [
+            "0.950000000000",
+            "0.950000000000"
+          ],
+          "relative_calibration_bounded_trace_noise": [
+            "0.950000000000",
+            "0.950000000000"
+          ]
+        },
+        "0.25": {
+          "zero_trace_noise": [
+            "0.654563845132",
+            "0.654563845134"
+          ],
+          "bounded_trace_noise": [
+            "0.644278869890",
+            "0.654563845134"
+          ],
+          "relative_calibration_bounded_trace_noise": [
+            "0.789241615615",
+            "0.801840710288"
+          ]
+        },
+        "0.5": {
+          "zero_trace_noise": [
+            "0.327281922566",
+            "0.327281922567"
+          ],
+          "bounded_trace_noise": [
+            "0.322139434945",
+            "0.327281922567"
+          ],
+          "relative_calibration_bounded_trace_noise": [
+            "0.467102180670",
+            "0.474558787721"
+          ]
+        }
+      }
+    },
+    {
+      "kappa": "1",
+      "optimal_full_power_half_width_threshold_bracket": [
+        "0.099003366801",
+        "0.101280121213"
+      ],
+      "gain_by_target_relative_half_width": {
+        "0.1": {
+          "zero_trace_noise": [
+            "0.950000000000",
+            "0.950000000000"
+          ],
+          "bounded_trace_noise": [
+            "0.940531984610",
+            "0.950000000000"
+          ],
+          "relative_calibration_bounded_trace_noise": [
+            "0.950000000000",
+            "0.950000000000"
+          ]
+        },
+        "0.25": {
+          "zero_trace_noise": [
+            "0.384864460604",
+            "0.384864460606"
+          ],
+          "bounded_trace_noise": [
+            "0.376212793844",
+            "0.384864460606"
+          ],
+          "relative_calibration_bounded_trace_noise": [
+            "0.460860672460",
+            "0.471458964242"
+          ]
+        },
+        "0.5": {
+          "zero_trace_noise": [
+            "0.192432230302",
+            "0.192432230303"
+          ],
+          "bounded_trace_noise": [
+            "0.188106396922",
+            "0.192432230303"
+          ],
+          "relative_calibration_bounded_trace_noise": [
+            "0.272754275537",
+            "0.279026733940"
+          ]
+        }
+      }
+    },
+    {
+      "kappa": "2",
+      "optimal_full_power_half_width_threshold_bracket": [
+        "0.052765353581",
+        "0.054745300213"
+      ],
+      "gain_by_target_relative_half_width": {
+        "0.1": {
+          "zero_trace_noise": [
+            "0.520080352015",
+            "0.520080352020"
+          ],
+          "bounded_trace_noise": [
+            "0.501270859025",
+            "0.520080352020"
+          ],
+          "relative_calibration_bounded_trace_noise": [
+            "0.546385236338",
+            "0.566887583701"
+          ]
+        },
+        "0.25": {
+          "zero_trace_noise": [
+            "0.208032140806",
+            "0.208032140808"
+          ],
+          "bounded_trace_noise": [
+            "0.200508343610",
+            "0.208032140808"
+          ],
+          "relative_calibration_bounded_trace_noise": [
+            "0.245622720922",
+            "0.254839372490"
+          ]
+        },
+        "0.5": {
+          "zero_trace_noise": [
+            "0.104016070403",
+            "0.104016070404"
+          ],
+          "bounded_trace_noise": [
+            "0.100254171805",
+            "0.104016070404"
+          ],
+          "relative_calibration_bounded_trace_noise": [
+            "0.145368549117",
+            "0.150823302086"
+          ]
+        }
+      }
+    }
+  ]
+}
