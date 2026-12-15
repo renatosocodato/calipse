@@ -62,7 +62,12 @@ elab "#check_calipse_foundations" : command => do
     `Calipse.relative_observation_coverage, `Calipse.nonnegative_zero_peak,
     `Calipse.proportional_shared_joint_law, `Calipse.shared_joint_of_independent_marginals,
     `Calipse.independent_trace_event_risk, `Calipse.risk_with_coverage_failure,
-    `Calipse.calibration_cutoffs_monotone, `Calipse.four_ratio_matched_joint_law]
+    `Calipse.calibration_cutoffs_monotone, `Calipse.four_ratio_matched_joint_law,
+    `Calipse.recover_trace, `Calipse.fixed_window_risk_of_expanded_cap, `Calipse.exact_trace_window_risk,
+    `Calipse.relative_box_mono, `Calipse.reference_figure_one_bounds, `Calipse.reference_sensitivity_power_levels,
+    `Calipse.plotted_uniform_80_percent_sd, `Calipse.plotted_gaussian_80_percent_sd,
+    `Calipse.additive_uniform_size, `Calipse.relative_uniform_size, `Calipse.gaussian_size,
+    `Calipse.collapsed_gap_forces_small_gain]
   for name in roots do
     unless (← getEnv).contains name do
       throwError "Missing audited declaration {name}"

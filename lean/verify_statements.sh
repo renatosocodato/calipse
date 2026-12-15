@@ -2,9 +2,9 @@
 set -euo pipefail
 
 cd "$(dirname "$0")"
-readonly expected="../revisao_lean/pressupostos/enunciados.txt"
-readonly expected_sha="7671d65686a9c37ae1073497b7e750703ce7ec611fe610a954e3d36403a207fd"
-readonly expected_count=76
+readonly expected="../revisao_lean/alinhamento/enunciados.txt"
+readonly expected_sha="44a6ab422958a7c051c2b1688add6819c05b3c383c50915b7ff0a56a46160184"
+readonly expected_count=88
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT

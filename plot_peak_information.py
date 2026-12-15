@@ -13,6 +13,8 @@ import matplotlib.pyplot as plt
 from certify_calibration import HERE
 from certify_family import step_box
 
+FOUR_READING_POWER_BOUNDS = (0.4262, 0.4349)
+
 
 def half_order(t):
     return 1 - exp(t) * erfc(sqrt(t))
@@ -80,10 +82,7 @@ def main():
            xlabel="Reading index", ylabel="Response / observed peak")
 
     ax = axes[2]
-    additive = json.loads((HERE / "additive_calibration_certificate.json").read_text())
-    row = next(case for case in additive["cases"] if case["kappa"] == "1")
-    lower, upper = [0.05 + float(v) for v in
-                    row["gain_by_target_relative_half_width"]["0.25"]["bounded_trace_noise"]]
+    lower, upper = FOUR_READING_POWER_BOUNDS
     five = json.loads((HERE / "five_reading_certificate.json").read_text())
     assert five["power_for_half_order_target"] == 1
     ax.vlines(1.13, lower, upper, color=record_color, linewidth=0.95)

@@ -148,6 +148,73 @@ theorem uniform_80_percent_sd :
       apply (div_lt_iff₀ (by positivity)).mpr
     linarith
 
+theorem reference_figure_one_bounds :
+    (0.4262 : ℝ) ≤ uniformTail 1 (1/4) (additiveCutoff (noisyFamilyCap 1) (1/4) (1/20)) ∧
+    uniformTail 1 (1/4) (additiveCutoff (exactFamilyLo 1) (1/4) (1/20)) ≤ (0.4349 : ℝ) := by
+  obtain ⟨hc, hp⟩ := reference_plateau_constants
+  rw [hc, hp]
+  constructor <;> rw [additive_uniform_power (by norm_num) (by norm_num) (by norm_num)] <;> norm_num
+
+theorem reference_sensitivity_power_levels :
+    uniformTail 1 (1/4) (additiveCutoff (referenceTraceCap 0) (1/4) (1/20)) =
+      (0.26628 : ℝ) ∧
+    uniformTail 1 (1/4) (additiveCutoff (referenceTraceCap 1) (1/4) (1/20)) =
+      (0.050004 : ℝ) := by
+  constructor
+  · have hh : (referenceTraceCap 0 : ℝ) = 0.89186 := by rfl
+    rw [hh, additive_uniform_power (by norm_num) (by norm_num) (by norm_num)]
+    norm_num
+  · have hh : (referenceTraceCap 1 : ℝ) = 0.999998 := by rfl
+    rw [hh, additive_uniform_power (by norm_num) (by norm_num) (by norm_num)]
+    norm_num
+
+/-- Figure 3b endpoints in units of target SD divided by its plateau.
+The outer index is the FCAA step scale and the inner index is the law
+(relative uniform, additive uniform, additive Gaussian). -/
+def plottedPrecisionLo : Fin 3 → Fin 3 → ℚ :=
+  ![![0.1536,0.1239,0.1295], ![0.0816,0.0724,0.0756], ![0.0410,0.0385,0.0403]]
+
+def plottedPrecisionHi : Fin 3 → Fin 3 → ℚ :=
+  ![![0.1568,0.1260,0.1317], ![0.0838,0.0741,0.0774], ![0.0428,0.0401,0.0419]]
+
+theorem plotted_uniform_80_percent_sd (k : Fin 3) :
+    (0.8 : ℝ) ≤ uniformBracketPower true (noisyFamilyCap k) (plottedPrecisionLo k 0) ∧
+    uniformBracketPower true (exactFamilyLo k) (plottedPrecisionHi k 0) < 0.8 ∧
+    0.8 ≤ uniformBracketPower false (noisyFamilyCap k) (plottedPrecisionLo k 1) ∧
+    uniformBracketPower false (exactFamilyLo k) (plottedPrecisionHi k 1) < 0.8 := by
+  obtain ⟨hl,hu⟩ := sqrt_three_tight
+  have hiL : (1.7320509 : ℝ)⁻¹ ≤ (Real.sqrt 3)⁻¹ :=
+    (inv_le_inv₀ (by positivity) (by norm_num)).2 hu
+  have hiU : (Real.sqrt 3)⁻¹ ≤ (1.7320508 : ℝ)⁻¹ :=
+    (inv_le_inv₀ (by norm_num) (by positivity)).2 hl
+  norm_num at hiL hiU
+  fin_cases k <;>
+    norm_num [uniformBracketPower, noisyFamilyCap, exactFamilyLo,
+      plottedPrecisionLo, plottedPrecisionHi, Matrix.cons_val_zero, Matrix.cons_val_succ,
+      le_min_iff, min_lt_iff]
+  all_goals
+    refine ⟨?_, ?_, ?_, ?_⟩
+  all_goals
+    simp only [div_eq_mul_inv, mul_inv_rev]
+    norm_num
+    linarith
+
+theorem plotted_gaussian_80_percent_sd (k : Fin 3) {z : ℝ} (hz : cdf normalLaw z = 0.95) :
+    (0.8 : ℝ) ≤ gaussianBracketPower (noisyFamilyCap k) (plottedPrecisionLo k 2) z ∧
+    gaussianBracketPower (exactFamilyLo k) (plottedPrecisionHi k 2) z < 0.8 := by
+  obtain ⟨hl,hu⟩ := gaussian_quantile_95_bracket hz
+  have hL : cdf normalLaw 0.84162123 < (0.8 : ℝ) :=
+    (show cdf normalLaw 0.84162123 ≤ (0.799999999000 : ℝ) from (normal_check 2).2).trans_lt
+      (by norm_num)
+  have hU : (0.8 : ℝ) ≤ cdf normalLaw 0.84162124 :=
+    (by norm_num : (0.8 : ℝ) ≤ 0.800000001799).trans (normal_check 3).1
+  unfold gaussianBracketPower
+  constructor
+  · refine hU.trans (standard_cdf_strictMono.monotone ?_)
+    fin_cases k <;> norm_num [noisyFamilyCap, plottedPrecisionLo, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail] <;> linarith
+  · refine (standard_cdf_strictMono.monotone ?_).trans_lt hL
+    fin_cases k <;> norm_num [exactFamilyLo, plottedPrecisionHi, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail] <;> linarith
+
 #print axioms gaussian_figure_ranges
 #print axioms additive_uniform_figure_ranges
 #print axioms gaussian_80_percent_sd

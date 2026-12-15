@@ -30,7 +30,7 @@ lake build 2>&1 | tee "$log"
 if grep -nE 'sorryAx|^warning:' "$log"; then
   exit 1
 fi
-if ! grep -q 'CALIPSE reviewed 76 transitive axiom sets' "$log"; then
+if ! grep -q 'CALIPSE reviewed 88 transitive axiom sets' "$log"; then
   echo "The CALIPSE foundations check did not run." >&2
   exit 1
 fi

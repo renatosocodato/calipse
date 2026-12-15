@@ -1,0 +1,364 @@
+Calipse.expanded_target_box.{u_1} {ι : Type u_1} {f q y : ι → ℝ} {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
+  (hf : Calipse.RelativeBox f y δ) (hq : Calipse.RelativeBox q y δ) (i : ι) :
+  f i / ((1 + δ) / (1 - δ)) ≤ q i ∧ q i ≤ (1 + δ) / (1 - δ) * f i
+Calipse.normalization_error.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] {μ y : ι → ℝ} {δ : ℝ} (hδ : 0 ≤ δ)
+  (hδ' : δ < 1) (hμ : ∀ (i : ι), 0 ≤ μ i) (hM : 0 < Calipse.peak μ) (hbox : Calipse.RelativeBox μ y δ) (i : ι) :
+  |Calipse.ratios y i - Calipse.ratios μ i| ≤ 2 * δ / (1 - δ)
+Calipse.proportional_pushforward.{u_1, u_2} {Ω : Type u_1} [MeasurableSpace Ω] (m : MeasureTheory.Measure Ω)
+  {ι : Type u_2} [Fintype ι] [Nonempty ι] (μ : ι → ℝ) (noise : Ω → ι → ℝ) (δ : ℝ) {a : ℝ} (ha : a > 0) (c : Ω → ℝ) :
+  MeasureTheory.Measure.map (fun ω => (Calipse.ratios (Calipse.observe (fun i => a * μ i) (noise ω) δ), c ω)) m =
+    MeasureTheory.Measure.map (fun ω => (Calipse.ratios (Calipse.observe μ (noise ω) δ), c ω)) m
+Calipse.equal_record_risk_ceiling.{u_2} {X : Type u_2} [MeasurableSpace X] {target rival : MeasureTheory.Measure X}
+  (h : target = rival) (reject : Set X) (α : ENNReal) (size : rival reject ≤ α) : target reject ≤ α
+Calipse.calibrated_exclusion_risk.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (m : MeasureTheory.Measure Ω) (P : ℝ)
+  (compatible : Ω → Set ℝ) (certifiedCap : Ω → Option ℝ) (quantile : ℝ → ℝ) (calibration : Ω → ℝ)
+  (hcoverage : ∀ᵐ (ω : Ω) ∂m, P ∈ compatible ω)
+  (hcap : ∀ (ω : Ω) (S : ℝ), certifiedCap ω = some S → ∀ p ∈ compatible ω, p ≤ S) (hmono : Monotone quantile)
+  (α : ENNReal) (htail : m {ω | quantile P < calibration ω} ≤ α) :
+  m {ω | ¬(compatible ω).Nonempty ∨ ∃ S, certifiedCap ω = some S ∧ quantile S < calibration ω} ≤ α
+Calipse.calibrated_exclusion_power.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (m : MeasureTheory.Measure Ω)
+  (targetCap : ℝ) (compatible : Ω → Set ℝ) (certifiedCap : Ω → Option ℝ) (quantile : ℝ → ℝ) (calibration : Ω → ℝ)
+  (hcap : ∀ᵐ (ω : Ω) ∂m, (compatible ω).Nonempty → ∃ S, certifiedCap ω = some S ∧ S ≤ targetCap)
+  (hmono : Monotone quantile) :
+  m {ω | quantile targetCap < calibration ω} ≤
+    m {ω | ¬(compatible ω).Nonempty ∨ ∃ S, certifiedCap ω = some S ∧ quantile S < calibration ω}
+Calipse.uniform_probability_rival {n : ℕ} (hn : 0 < n) (μ : MeasureTheory.Measure ↑TargetPositivity.UnitInterval)
+  [MeasureTheory.IsProbabilityMeasure μ] (hs : μ.support.Infinite) :
+  ∃ S w p,
+    0 < p ∧
+      p < 1 ∧
+        S.card = n ∧
+          (∀ x ∈ S, 0 < w x ∧ x ∈ Set.Ioo 0 1) ∧
+            ∑ x ∈ S, w x = p ∧ ∀ j ≤ 2 * n, 1 - TargetPositivity.moment μ j = ∑ x ∈ S, w x * (1 - x ^ j)
+Calipse.matching_plateaus_equal {n : ℕ} (a x b y : Fin n → ℝ)
+  (hmatch : ∀ j ≤ 2 * n, Calipse.uniformStep a x j = Calipse.uniformStep b y j)
+  (hK : (Calipse.plateauBlock n (Calipse.uniformStep a x)).PosDef) : ∑ i, a i = ∑ i, b i
+Calipse.arbitrary_visible_weights_unique {s : Finset ℝ} (c : ℝ → ℝ) (jump : ℝ) (hneg : ∀ a ∈ s, a < 0) {n : ℕ}
+  (times : Fin n → ℝ) (ht : StrictMono times) (htpos : ∀ (i : Fin n), 0 < times i)
+  (hcard : (s.card + if jump = 0 then 0 else 1) ≤ n)
+  (hmatch : ∀ (i : Fin n), Calipse.signedStep s c jump (times i) = 0) : jump = 0 ∧ ∀ a ∈ s, c a = 0
+Calipse.curve_barycenter_interior.{u_1} {X : Type u_1} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X]
+  [BorelSpace X] {d : ℕ} (curve : X → Fin d → ℝ) (h : Continuous curve) (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (hs : μ.support.Infinite)
+  (hinit : (interior ((convexHull ℝ) (Set.range curve))).Nonempty)
+  (hzero : ∀ (l : StrongDual ℝ (Fin d → ℝ)), l ≠ 0 → ∀ (u : ℝ), {x | l (curve x) = u}.Finite) :
+  ∫ (x : X), curve x ∂μ ∈ interior ((convexHull ℝ) (Set.range curve))
+Calipse.compact_endpoint_decomposition.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : Set E}
+  (hK : IsCompact K) {m e : E} (hm : m ∈ interior K) (hne : m ≠ e) :
+  ∃ r ∈ Set.Ioo 0 1, ∃ q ∈ frontier K, m = r • e + (1 - r) • q
+Calipse.curve_frontier_atoms.{u_1} {X : Type u_1} [TopologicalSpace X] [CompactSpace X] {d : ℕ} (curve : X → Fin d → ℝ)
+  (h : Continuous curve) {q : Fin d → ℝ} (hq : q ∈ frontier ((convexHull ℝ) (Set.range curve)))
+  (hinit : (interior ((convexHull ℝ) (Set.range curve))).Nonempty) :
+  ∃ l,
+    ∃ (_ : l ≠ 0),
+      ∃ ι x w x_1,
+        (∀ (a : X), l (curve a) ≤ l q) ∧
+          Function.Injective x_1 ∧
+            (∀ (i : ι), 0 < w i) ∧ ∑ i, w i = 1 ∧ ∑ i, w i • curve (x_1 i) = q ∧ ∀ (i : ι), l (curve (x_1 i)) = l q
+Calipse.rectangular_schur_cap.{u_1} {ι : Type u_1} [Finite ι] {n : ℕ} (K : (ι → ℝ) →ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ)
+  (v : (ι → ℝ) →ₗ[ℝ] Fin n → ℝ) (l u : ι → ℝ) (P : ℝ)
+  (hvert : ∀ (x : ι → ℝ), (∀ (i : ι), x i = l i ∨ x i = u i) → (K x).PosDef ∧ Calipse.schurValue (K x) (v x) ≤ P)
+  (x : ι → ℝ) : (∀ (i : ι), x i ∈ Set.Icc (l i) (u i)) → (K x).PosDef ∧ Calipse.schurValue (K x) (v x) ≤ P
+Calipse.reference_box_cap (m : CaputoRational.Five ℝ) (h : CaputoRational.MomentBox m) (y : Fin 4 → ℝ)
+  (hy :
+    ∀ (i : Fin 4), y i ∈ Set.Icc (Calipse.fourReads m i * (9999 / 10001)) (Calipse.fourReads m i * (10001 / 9999))) :
+  (Calipse.fourK y).PosDef ∧ Calipse.schurValue (Calipse.fourK y) (Calipse.fourV y) ≤ 8119 / 10000
+Calipse.reference_exact_schur_lower (m : CaputoRational.Five ℝ) (h : CaputoRational.MomentBox m) :
+  0 < Calipse.fourDet (Calipse.fourReads m) ∧
+    80755 / 100000 * Calipse.fourDet (Calipse.fourReads m) ≤ Calipse.fourNum (Calipse.fourReads m)
+Calipse.four_read_power_at_caps {p0 cap : ℝ} (hp0 : 80755 / 100000 ≤ p0) (hp1 : p0 ≤ 1) (hc : cap ≤ 8119 / 10000) :
+  4262 / 10000 ≤ Calipse.uniformTail 1 (1 / 4) (Calipse.additiveCutoff cap (1 / 4) (1 / 20)) ∧
+    Calipse.uniformTail 1 (1 / 4) (Calipse.additiveCutoff p0 (1 / 4) (1 / 20)) ≤ 4349 / 10000
+Calipse.caputo_five_pointwise_power_one {δ : ℝ} (hδ : 0 ≤ δ) (htol : δ ≤ 11875549 / 100000000000) (noise : Fin 5 → ℝ)
+  (hnoise : ∀ (i : Fin 5), |noise i| ≤ 1) : Calipse.rejectsFive δ (Calipse.observe Calipse.caputoTarget5 noise δ)
+Calipse.two_mode_five_pointwise_risk_zero {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1) (a x : Fin 2 → ℝ)
+  (ha : ∀ (i : Fin 2), 0 ≤ a i) (hx : ∀ (i : Fin 2), x i ∈ Set.Icc 0 1) (noise : Fin 5 → ℝ)
+  (hnoise : ∀ (i : Fin 5), |noise i| ≤ 1) : ¬Calipse.rejectsFive δ (Calipse.observe (Calipse.twoModeTrace a x) noise δ)
+Calipse.uniform_tail_is_integral (p cutoff : ℝ) {b : ℝ} (hb : 0 < b) :
+  ∫ (x : ℝ), Calipse.upperTest cutoff x * Calipse.uniformDensity (p - b) (p + b) x = Calipse.uniformTail p b cutoff
+Calipse.ordered_uniform_sign {l₀ u₀ l₁ u₁ c : ℝ} (h₀ : l₀ < u₀) (h₁ : l₁ < u₁) (hl : l₀ ≤ l₁) (hu : u₀ ≤ u₁)
+  (hc₁ : l₁ ≤ c) (hc₀ : c ≤ u₀) (x test : ℝ) (ht : test ∈ Set.Icc 0 1) :
+  0 ≤
+    (Calipse.upperTest c x - test) *
+      (Calipse.uniformDensity l₁ u₁ x - (u₀ - l₀) / (u₁ - l₁) * Calipse.uniformDensity l₀ u₀ x)
+Calipse.additive_uniform_power {p b α : ℝ} (hp : p ≤ 1) (hb : 0 < b) (hα : 0 ≤ α) :
+  Calipse.uniformTail 1 b (Calipse.additiveCutoff p b α) = min 1 (α + (1 - p) / (2 * b))
+Calipse.relative_uniform_power {p η α : ℝ} (hp : p ≤ 1) (hη : 0 < η) (hη' : η < 1) (hα : 0 ≤ α) (hα' : α ≤ 1) :
+  Calipse.uniformTail 1 η (Calipse.relativeCutoff p η α) = min 1 (α + (1 - p) * (1 / (2 * η) + 1 / 2 - α))
+Calipse.gaussian_density_sign (p A : ℝ) (v : NNReal) (c x test : ℝ) (hp : p ≤ A) (hv : 0 < v)
+  (ht : test ∈ Set.Icc 0 1) :
+  0 ≤
+    (Calipse.upperTest c x - test) *
+      (ProbabilityTheory.gaussianPDFReal A v x -
+        Real.exp (Calipse.gaussianSlope p A (↑v) c) * ProbabilityTheory.gaussianPDFReal p v x)
+Calipse.gaussian_power_at_cutoff (p A z : ℝ) {b : ℝ} (hb : 0 < b) :
+  ((MeasureTheory.Measure.map (fun x => A + b * x) Calipse.normalLaw) (Set.Ioi (p + b * z))).toReal =
+    ↑(ProbabilityTheory.cdf Calipse.normalLaw) ((A - p) / b - z)
+Calipse.independent_record_envelope.{u_1} {X : Type u_1} [MeasurableSpace X] (ξ : MeasureTheory.Measure X)
+  [MeasureTheory.IsFiniteMeasure ξ] {d₀ d₁ : ℝ → ℝ} (hm₀ : Measurable d₀) (hm₁ : Measurable d₁)
+  (h₀ : MeasureTheory.Integrable d₀ MeasureTheory.volume) (h₁ : MeasureTheory.Integrable d₁ MeasureTheory.volume)
+  (hn₀ : ∀ (x : ℝ), 0 ≤ d₀ x) (hn₁ : ∀ (x : ℝ), 0 ≤ d₁ x) {c k : ℝ} (hk : 0 ≤ k)
+  (hs : ∀ (x : ℝ), (x ≤ c → d₁ x ≤ k * d₀ x) ∧ (c < x → k * d₀ x ≤ d₁ x)) (test : X × ℝ → ℝ) (ht : Measurable test)
+  (htb : ∀ (z : X × ℝ), test z ∈ Set.Icc 0 1)
+  (hsz :
+    ∫ (z : X × ℝ), test z ∂Calipse.independentRecord ξ d₀ ≤
+      ∫ (z : X × ℝ), Calipse.upperTest c z.2 ∂Calipse.independentRecord ξ d₀) :
+  ∫ (z : X × ℝ), test z ∂Calipse.independentRecord ξ d₁ ≤
+    ∫ (z : X × ℝ), Calipse.upperTest c z.2 ∂Calipse.independentRecord ξ d₁
+Calipse.randomized_baseline.{u_1} {X : Type u_1} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (α : ℝ) : ∫ (x : X), α ∂μ = α
+Calipse.scaled_readout_certificate (i : Fin 10) :
+  have row := Calipse.scaledReadouts i;
+  ↑row.lower ≤ Calipse.scaledStep ↑row.q ∧ Calipse.scaledStep ↑row.q ≤ ↑row.upper
+Calipse.exact_family_schur_bracket (k : Fin 3) :
+  ↑(Calipse.exactFamilyLo k) ≤
+      Calipse.schurValue (Calipse.fourK (Calipse.familyReads k)) (Calipse.fourV (Calipse.familyReads k)) ∧
+    Calipse.schurValue (Calipse.fourK (Calipse.familyReads k)) (Calipse.fourV (Calipse.familyReads k)) ≤
+      ↑(Calipse.exactFamilyHi k)
+Calipse.family_expanded_box_cap (k : Fin 3) (y : Fin 4 → ℝ)
+  (hy :
+    ∀ (i : Fin 4),
+      y i ∈ Set.Icc (Calipse.familyReads k i * (9999 / 10001)) (Calipse.familyReads k i * (10001 / 9999))) :
+  (Calipse.fourK y).PosDef ∧ Calipse.schurValue (Calipse.fourK y) (Calipse.fourV y) ≤ ↑(Calipse.noisyFamilyCap k)
+Calipse.reference_trace_sensitivity_cap (i : Fin 3) (y : Fin 4 → ℝ)
+  (hy :
+    ∀ (j : Fin 4),
+      y j ∈
+        Set.Icc (Calipse.familyReads 1 j * ↑(Calipse.traceMultiplier (Calipse.referenceTraceWidth i) false))
+          (Calipse.familyReads 1 j * ↑(Calipse.traceMultiplier (Calipse.referenceTraceWidth i) true))) :
+  (Calipse.fourK y).PosDef ∧ Calipse.schurValue (Calipse.fourK y) (Calipse.fourV y) ≤ ↑(Calipse.referenceTraceCap i)
+Calipse.reference_trace_sensitivity_witness :
+  ∃ bits,
+    have y := fun j => Calipse.familyReads 1 j * ↑(Calipse.traceMultiplier (Calipse.referenceTraceWidth 2) (bits j));
+    1 < Calipse.schurValue (Calipse.fourK y) (Calipse.fourV y)
+Calipse.plateau_gap_variational {n : ℕ} (μ : MeasureTheory.Measure ↑TargetPositivity.UnitInterval)
+  [MeasureTheory.IsProbabilityMeasure μ] {S : Finset ℝ} {w : ℝ → ℝ} {p : ℝ} (hcard : S.card ≤ n) (hw : ∀ x ∈ S, 0 ≤ w x)
+  (hx : ∀ x ∈ S, x < 1) (hmass : ∑ x ∈ S, w x = p)
+  (hstep : ∀ j ≤ 2 * n, 1 - TargetPositivity.moment μ j = ∑ x ∈ S, w x * (1 - x ^ j)) :
+  IsLeast
+    {q |
+      ∃ r,
+        r.natDegree ≤ n ∧
+          Polynomial.eval 1 r = 1 ∧ ∫ (x : ↑TargetPositivity.UnitInterval), Polynomial.eval (↑x) r ^ 2 ∂μ = q}
+    (1 - p)
+Calipse.arbitrary_times_interior_rival {n : ℕ} (times : Fin (2 * n + 2) → ℝ) (htm : StrictMono times)
+  (ht : ∀ (i : Fin (2 * n + 2)), 0 < times i) (μ : MeasureTheory.Measure ↑(Set.Icc 0 1))
+  [MeasureTheory.IsProbabilityMeasure μ] (hs : μ.support.Infinite) :
+  ∃ ι inst w x,
+    Fintype.card ι = n + 1 ∧
+      Function.Injective x ∧
+        (∀ (i : ι), 0 < w i) ∧
+          (∀ (i : ι), ↑(x i) ∈ Set.Ioo 0 1) ∧
+            ∑ i, w i ∈ Set.Ioo 0 1 ∧
+              ∀ (j : Fin (2 * n + 2)), ∫ (t : ↑(Set.Icc 0 1)), 1 - ↑t ^ times j ∂μ = ∑ i, w i * (1 - ↑(x i) ^ times j)
+Calipse.normalized_weights_unique {d : ℕ} (T : ℝ) (hT : 0 < T) (times : Fin d → ℝ) (htm : StrictMono times)
+  (ht : ∀ (i : Fin d), 0 < times i) (S : Finset ↑Calipse.ClosedUnit) (hS : S.card ≤ d) (c : ↑Calipse.ClosedUnit → ℝ)
+  (hmatch : ∀ (i : Fin d), ∑ x ∈ S, c x * Calipse.normalizedNode T (times i) x = 0) (x : ↑Calipse.ClosedUnit) :
+  x ∈ S → c x = 0
+Calipse.normalized_plateau_stable.{u_1} {n : ℕ} {Ω : Type u_1} {l : Filter Ω} {z : Ω → Calipse.ShapeParams n} (T : ℝ)
+  (hT : 0 < T) (times : Fin (2 * n) → ℝ) (htm : StrictMono times) (ht : ∀ (i : Fin (2 * n)), 0 < times i)
+  (q : Calipse.ShapeParams n) (hqin : ∀ (i : Fin n), ↑(q.2 i) < 1) (hqpos : ∀ (i : Fin n), 0 < ↑q.1 i)
+  (hqinj : Function.Injective q.2)
+  (hlim : Filter.Tendsto (Calipse.normalizedMean T times ∘ z) l (nhds (Calipse.normalizedMean T times q)))
+  {last : Ω → ℝ} {a : ℝ} (hlast : Filter.Tendsto last l (nhds a)) :
+  Filter.Tendsto (fun u => last u * Calipse.unitLastReadingPlateau T (z u)) l
+    (nhds (a * Calipse.unitLastReadingPlateau T q))
+Calipse.half_order_spectral_integral (q : ℝ) (hq : 0 ≤ q) :
+  Calipse.scaledStep q = 2 / Real.pi * ∫ (x : ℝ) in Set.Ioi 0, (1 - Real.exp (-(q * x ^ 2))) * Calipse.cauchyWeight✝ x
+Calipse.gaussian_quantile_95 : ∃! z, ↑(ProbabilityTheory.cdf Calipse.normalLaw) z = 0.95
+Calipse.gaussian_quantile_80_bracket {z : ℝ} (hz : ↑(ProbabilityTheory.cdf Calipse.normalLaw) z = 0.80) :
+  0.84162123 < z ∧ z < 0.84162124
+Calipse.reference_additive_two_crossings {z : ℝ} (hz : ↑(ProbabilityTheory.cdf Calipse.normalLaw) z = 0.95) :
+  ∃ l r,
+    l ∈ Set.Ioo 0.1 2 ∧
+      r ∈ Set.Ioo 2 (2 * √3 * (1 - 1 / 20)) ∧ ∀ u > 0, Calipse.additiveContrast z u = 0 ↔ u = l ∨ u = r
+Calipse.gaussian_figure_ranges {z : ℝ} (hz : ↑(ProbabilityTheory.cdf Calipse.normalLaw) z = 0.95) :
+  0.7150 ≤ Calipse.gaussianBracketPower 0.81189362 85e-3 z ∧
+    Calipse.gaussianBracketPower 0.80756776 85e-3 z ≤ 0.7321 ∧
+      0.3640 ≤ Calipse.gaussianBracketPower 0.81189362 0.145 z ∧
+        Calipse.gaussianBracketPower 0.80756776 0.145 z ≤ 0.3754
+Calipse.additive_uniform_figure_ranges :
+  0.6888 ≤ Calipse.uniformBracketPower false 0.81189362 85e-3 ∧
+    Calipse.uniformBracketPower false 0.80756776 85e-3 ≤ 0.7036 ∧
+      0.4244 ≤ Calipse.uniformBracketPower false 0.81189362 0.145 ∧
+        Calipse.uniformBracketPower false 0.80756776 0.145 ≤ 0.4332
+Calipse.uniform_80_percent_sd :
+  0.8 ≤ Calipse.uniformBracketPower true 0.81189362 816e-4 ∧
+    Calipse.uniformBracketPower true 0.80756776 838e-4 < 0.8 ∧
+      0.8 ≤ Calipse.uniformBracketPower false 0.81189362 724e-4 ∧
+        Calipse.uniformBracketPower false 0.80756776 741e-4 < 0.8 ∧
+          0.8 ≤ Calipse.uniformBracketPower true 0.81189362 8e-2 ∧
+            Calipse.uniformBracketPower false 0.80756776 8e-2 < 0.8
+Calipse.gaussian_80_percent_sd {z : ℝ} (hz : ↑(ProbabilityTheory.cdf Calipse.normalLaw) z = 0.95) :
+  0.8 ≤ Calipse.gaussianBracketPower 0.81189362 756e-4 z ∧
+    Calipse.gaussianBracketPower 0.80756776 774e-4 z < 0.8 ∧ Calipse.gaussianBracketPower 0.80756776 8e-2 z < 0.8
+Calipse.additive_strict_gain {p b α : ℝ} (hp : p < 1) (hb : 0 < b) (hα : 0 ≤ α) (hα' : α < 1) :
+  α < Calipse.uniformTail 1 b (Calipse.additiveCutoff p b α)
+Calipse.relative_strict_gain {p η α : ℝ} (hp : p < 1) (hη : 0 < η) (hη' : η < 1) (hα : 0 ≤ α) (hα' : α < 1) :
+  α < Calipse.uniformTail 1 η (Calipse.relativeCutoff p η α)
+Calipse.gaussian_strict_gain {p b z α : ℝ} (hp : p < 1) (hb : 0 < b)
+  (hz : ↑(ProbabilityTheory.cdf Calipse.normalLaw) z = 1 - α) :
+  α < ((MeasureTheory.Measure.map (fun x => 1 + b * x) Calipse.normalLaw) (Set.Ioi (p + b * z))).toReal
+Calipse.half_order_measure_infinite_support (k : ℝ) (hk : 0 < k) : (Calipse.halfOrderLaw k).support.Infinite
+Calipse.half_order_mean_from_measure (k t : ℝ) (ht : 0 < t) :
+  ∫ (x : ↑(Set.Icc 0 1)), 1 - ↑x ^ t ∂Calipse.halfOrderLaw k = Calipse.scaledStep (k ^ 2 * t)
+Calipse.half_order_constitutive_transfer {s : ℝ} (hs : 1 < s) :
+  (1 + √s) * ∫ (q : ℝ) in Set.Ioi 0, Real.exp (-s * q) * Calipse.scaledStep q = 1 / s
+Calipse.half_order_zero_initial : Calipse.scaledStep 0 = 0
+Calipse.family_absolute_match (k : Fin 3) :
+  ∃ a x,
+    (∀ (i : Fin 2), 0 < a i ∧ x i ∈ Set.Ioo 0 1) ∧
+      Function.Injective x ∧
+        ∑ i, a i ∈ Set.Ioo 0 1 ∧
+          (∀ (i : Fin 4), Calipse.familyReads k i = Calipse.uniformStep a x (↑i + 1)) ∧
+            ↑(Calipse.exactFamilyLo k) ≤ ∑ i, a i ∧ ∑ i, a i ≤ ↑(Calipse.exactFamilyHi k)
+Calipse.family_noisy_compatible_plateau (k : Fin 3) (a x : Fin 2 → ℝ)
+  (hy :
+    ∀ (i : Fin 4),
+      Calipse.uniformStep a x (↑i + 1) ∈
+        Set.Icc (Calipse.familyReads k i * (9999 / 10001)) (Calipse.familyReads k i * (10001 / 9999))) :
+  ∑ i, a i ≤ ↑(Calipse.noisyFamilyCap k)
+Calipse.four_ratio_matched_law.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (m : MeasureTheory.Measure Ω) (k : Fin 3)
+  (δ : ℝ) (noise : Ω → Fin 4 → ℝ) (calibration : Ω → ℝ) :
+  ∃ a x,
+    (∀ (i : Fin 2), 0 < a i ∧ x i ∈ Set.Ioo 0 1) ∧
+      ∑ i, a i = 1 ∧
+        MeasureTheory.Measure.map
+            (fun ω =>
+              (Calipse.ratios (Calipse.observe (fun i => Calipse.uniformStep a x (↑i + 1)) (noise ω) δ), calibration ω))
+            m =
+          MeasureTheory.Measure.map
+            (fun ω => (Calipse.ratios (Calipse.observe (Calipse.familyReads k) (noise ω) δ), calibration ω)) m
+Calipse.pair_uniform_optimal.{u_1} {X : Type u_1} [MeasurableSpace X] (ξ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure ξ] {p A b₀ b₁ α : ℝ} (hb₀ : 0 < b₀) (hb₁ : 0 < b₁) (hα : 0 ≤ α) (hα₁ : α ≤ 1)
+  (hl : p - b₀ ≤ A - b₁) (hu : p + b₀ ≤ A + b₁) (test : X × ℝ → ℝ) (ht : Measurable test)
+  (htb : ∀ (z : X × ℝ), test z ∈ Set.Icc 0 1)
+  (size : ∫ (z : X × ℝ), test z ∂Calipse.independentRecord ξ (Calipse.uniformDensity (p - b₀) (p + b₀)) ≤ α) :
+  ∫ (z : X × ℝ), test z ∂Calipse.independentRecord ξ (Calipse.uniformDensity (A - b₁) (A + b₁)) ≤
+    Calipse.uniformTail A b₁ (Calipse.additiveCutoff p b₀ α)
+Calipse.pair_gaussian_optimal.{u_1} {X : Type u_1} [MeasurableSpace X] (ξ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure ξ] {p A z α : ℝ} (b : NNReal) (hb : 0 < b) (hp : p ≤ A)
+  (hz : ↑(ProbabilityTheory.cdf Calipse.normalLaw) z = 1 - α) (test : X × ℝ → ℝ) (ht : Measurable test)
+  (htb : ∀ (x : X × ℝ), test x ∈ Set.Icc 0 1)
+  (size : ∫ (x : X × ℝ), test x ∂Calipse.independentRecord ξ (ProbabilityTheory.gaussianPDFReal p (b * b)) ≤ α) :
+  ∫ (x : X × ℝ), test x ∂Calipse.independentRecord ξ (ProbabilityTheory.gaussianPDFReal A (b * b)) ≤
+    ↑(ProbabilityTheory.cdf Calipse.normalLaw) ((A - p) / ↑b - z)
+Calipse.fixed_window_borel.{u_1} {ι : Type u_1} [Fintype ι] (f : ι → ℝ) (δ cutoff : ℝ) :
+  MeasurableSet {z | Calipse.fixedWindowRejects f δ cutoff z}
+Calipse.fixed_window_power.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2} [MeasurableSpace Ω] (m : MeasureTheory.Measure Ω)
+  (f : ι → ℝ) (δ cutoff : ℝ) (trace : Ω → ι → ℝ) (calibration : Ω → ℝ)
+  (h : ∀ᵐ (ω : Ω) ∂m, Calipse.RelativeBox f (trace ω) δ) :
+  m {ω | Calipse.fixedWindowRejects f δ cutoff (trace ω, calibration ω)} = m {ω | cutoff < calibration ω}
+Calipse.fixed_window_compound_risk.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (m : MeasureTheory.Measure Ω) (k : Fin 3)
+  (a x : Fin 2 → ℝ) (trace : Ω → Fin 4 → ℝ) (calibration : Ω → ℝ)
+  (coverage : ∀ᵐ (ω : Ω) ∂m, Calipse.RelativeBox (fun i => Calipse.uniformStep a x (↑i + 1)) (trace ω) (1 / 10000))
+  (cutoff : ℝ → ℝ) (hmono : Monotone cutoff) (α : ENNReal) (size : m {ω | cutoff (∑ i, a i) < calibration ω} ≤ α) :
+  m
+      {ω |
+        Calipse.fixedWindowRejects (Calipse.familyReads k) (1 / 10000) (cutoff ↑(Calipse.noisyFamilyCap k))
+          (trace ω, calibration ω)} ≤
+    α
+Calipse.five_target_test_borel (δ : ℝ) : MeasurableSet {y | Calipse.fiveTargetTest δ y}
+Calipse.five_target_test_factors (δ : ℝ) (y : Fin 5 → ℝ) (hy : 0 ≤ Calipse.peak y) :
+  Calipse.fiveTargetTest δ y ↔
+    (∃ i, Calipse.ratios y i = 1) ∧
+      UniformSharp.InBox Calipse.caputoTarget4 (Calipse.firstFour (Calipse.ratios y)) (2 * δ / (1 - δ))
+Calipse.five_target_test_power {δ : ℝ} (hδ : 0 ≤ δ) (htol : δ ≤ 11875549 / 100000000000) (noise : Fin 5 → ℝ)
+  (hnoise : ∀ (i : Fin 5), |noise i| ≤ 1) : Calipse.fiveTargetTest δ (Calipse.observe Calipse.caputoTarget5 noise δ)
+Calipse.five_target_test_risk {δ : ℝ} (hδ : 0 ≤ δ) (htol : δ ≤ 11875549 / 100000000000) (a x : Fin 2 → ℝ)
+  (ha : ∀ (i : Fin 2), 0 ≤ a i) (hx : ∀ (i : Fin 2), x i ∈ Set.Icc 0 1) (noise : Fin 5 → ℝ)
+  (hnoise : ∀ (i : Fin 5), |noise i| ≤ 1) :
+  ¬Calipse.fiveTargetTest δ (Calipse.observe (Calipse.twoModeTrace a x) noise δ)
+Calipse.late_reading_tends_to_plateau (ν : MeasureTheory.Measure ↑(Set.Ioi 0)) [MeasureTheory.IsProbabilityMeasure ν] :
+  Filter.Tendsto (fun t => 1 - ∫ (u : ↑(Set.Ioi 0)), Real.exp (-(↑u * t)) ∂ν) Filter.atTop (nhds 1)
+Calipse.five_analytic_reading_link (i : Fin 5) : Calipse.caputoTarget5 i = Calipse.scaledStep ↑(↑i + 1)
+Calipse.reference_plateau_constants : Calipse.noisyFamilyCap 1 = 0.81189362 ∧ Calipse.exactFamilyLo 1 = 0.80756776
+Calipse.gaussian_power_decreases_with_sd {p s₁ s₂ : ℝ} (z : ℝ) (hp : p ≤ 1) (hs : 0 < s₁) (h : s₁ ≤ s₂) :
+  Calipse.gaussianBracketPower p s₂ z ≤ Calipse.gaussianBracketPower p s₁ z
+Calipse.uniform_power_decreases_with_sd (relative : Bool) {p s₁ s₂ : ℝ} (hp : p ≤ 1) (hs : 0 < s₁) (h : s₁ ≤ s₂) :
+  Calipse.uniformBracketPower relative p s₂ ≤ Calipse.uniformBracketPower relative p s₁
+Calipse.reference_additive_contrast_at_two {z : ℝ} (hz : ↑(ProbabilityTheory.cdf Calipse.normalLaw) z = 0.95) :
+  0 < Calipse.additiveContrast z 2
+Calipse.relative_observation_coverage.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2} [MeasurableSpace Ω]
+  (m : MeasureTheory.Measure Ω) (μ : ι → ℝ) (noise : Ω → ι → ℝ) {δ : ℝ} (hδ : 0 ≤ δ) (hμ : ∀ (i : ι), 0 ≤ μ i)
+  (hnoise : ∀ᵐ (ω : Ω) ∂m, ∀ (i : ι), |noise ω i| ≤ 1) :
+  ∀ᵐ (ω : Ω) ∂m, Calipse.RelativeBox μ (Calipse.observe μ (noise ω) δ) δ
+Calipse.nonnegative_zero_peak.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] {y : ι → ℝ} (hy : ∀ (i : ι), 0 ≤ y i)
+  (hp : Calipse.peak y = 0) : y = 0
+Calipse.proportional_shared_joint_law.{u_1, u_2, u_3} {Ω₀ : Type u_1} {Ω₁ : Type u_2} {ι : Type u_3}
+  [MeasurableSpace Ω₀] [MeasurableSpace Ω₁] [Fintype ι] [Nonempty ι] (m₀ : MeasureTheory.Measure Ω₀)
+  (m₁ : MeasureTheory.Measure Ω₁) (μ : ι → ℝ) (δ : ℝ) {a : ℝ} (ha : 0 < a) (input₀ : Ω₀ → (ι → ℝ) × ℝ)
+  (input₁ : Ω₁ → (ι → ℝ) × ℝ) (h₀ : Measurable input₀) (h₁ : Measurable input₁)
+  (hJoint : MeasureTheory.Measure.map input₀ m₀ = MeasureTheory.Measure.map input₁ m₁) :
+  MeasureTheory.Measure.map
+      (fun ω => (Calipse.ratios (Calipse.observe (fun i => a * μ i) (input₀ ω).1 δ), (input₀ ω).2)) m₀ =
+    MeasureTheory.Measure.map (fun ω => (Calipse.ratios (Calipse.observe μ (input₁ ω).1 δ), (input₁ ω).2)) m₁
+Calipse.shared_joint_of_independent_marginals.{u_1, u_2, u_3, u_4} {Ω₀ : Type u_1} {Ω₁ : Type u_2} {X : Type u_3}
+  {Y : Type u_4} [MeasurableSpace Ω₀] [MeasurableSpace Ω₁] [MeasurableSpace X] [MeasurableSpace Y]
+  (m₀ : MeasureTheory.Measure Ω₀) (m₁ : MeasureTheory.Measure Ω₁) [MeasureTheory.IsFiniteMeasure m₀]
+  [MeasureTheory.IsFiniteMeasure m₁] (u₀ : Ω₀ → X) (c₀ : Ω₀ → Y) (u₁ : Ω₁ → X) (c₁ : Ω₁ → Y) (hu₀ : Measurable u₀)
+  (hc₀ : Measurable c₀) (hu₁ : Measurable u₁) (hc₁ : Measurable c₁) (ind₀ : ProbabilityTheory.IndepFun u₀ c₀ m₀)
+  (ind₁ : ProbabilityTheory.IndepFun u₁ c₁ m₁) (hu : MeasureTheory.Measure.map u₀ m₀ = MeasureTheory.Measure.map u₁ m₁)
+  (hc : MeasureTheory.Measure.map c₀ m₀ = MeasureTheory.Measure.map c₁ m₁) :
+  MeasureTheory.Measure.map (fun ω => (u₀ ω, c₀ ω)) m₀ = MeasureTheory.Measure.map (fun ω => (u₁ ω, c₁ ω)) m₁
+Calipse.independent_trace_event_risk.{u_1, u_2} {Ω : Type u_1} {X : Type u_2} [MeasurableSpace Ω] [MeasurableSpace X]
+  (m : MeasureTheory.Measure Ω) (trace : Ω → X) (calibration : Ω → ℝ)
+  (hind : ProbabilityTheory.IndepFun trace calibration m) (cutoff : ℝ) (reject : Set Ω)
+  (hinclusion : ∀ᵐ (ω : Ω) ∂m, ω ∈ reject → cutoff < calibration ω) (α : ENNReal)
+  (htail : m {ω | cutoff < calibration ω} ≤ α) (event : Set X) (hevent : MeasurableSet event) :
+  m (reject ∩ trace ⁻¹' event) ≤ α * m (trace ⁻¹' event)
+Calipse.risk_with_coverage_failure.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (m : MeasureTheory.Measure Ω)
+  (coverage reject tail : Set Ω) (α ε : ENNReal) (hcoverage : m coverageᶜ ≤ ε) (htail : m tail ≤ α)
+  (hsub : reject ∩ coverage ⊆ tail) : m reject ≤ α + ε
+Calipse.calibration_cutoffs_monotone {b α shift : ℝ} (hb₀ : 0 ≤ b) (hb₁ : b < 1) (hα : α ≤ 1) :
+  (StrictMono fun P => P + shift) ∧ StrictMono fun P => P * (1 + b * (1 - 2 * α))
+Calipse.four_ratio_matched_joint_law.{u_1, u_2} {Ω₀ : Type u_1} {Ω₁ : Type u_2} [MeasurableSpace Ω₀]
+  [MeasurableSpace Ω₁] (m₀ : MeasureTheory.Measure Ω₀) (m₁ : MeasureTheory.Measure Ω₁) (k : Fin 3) (δ : ℝ)
+  (input₀ : Ω₀ → (Fin 4 → ℝ) × ℝ) (input₁ : Ω₁ → (Fin 4 → ℝ) × ℝ) (h₀ : Measurable input₀) (h₁ : Measurable input₁)
+  (hJoint : MeasureTheory.Measure.map input₀ m₀ = MeasureTheory.Measure.map input₁ m₁) :
+  ∃ a x,
+    (∀ (i : Fin 2), 0 < a i ∧ x i ∈ Set.Ioo 0 1) ∧
+      ∑ i, a i = 1 ∧
+        MeasureTheory.Measure.map
+            (fun ω =>
+              (Calipse.ratios (Calipse.observe (fun i => Calipse.uniformStep a x (↑i + 1)) (input₀ ω).1 δ),
+                (input₀ ω).2))
+            m₀ =
+          MeasureTheory.Measure.map
+            (fun ω => (Calipse.ratios (Calipse.observe (Calipse.familyReads k) (input₁ ω).1 δ), (input₁ ω).2)) m₁
+Calipse.recover_trace.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] {y : ι → ℝ} (h : Calipse.peak y ≠ 0) :
+  (fun i => Calipse.ratios y i * Calipse.peak y) = y
+Calipse.fixed_window_risk_of_expanded_cap.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2} [MeasurableSpace Ω]
+  (m : MeasureTheory.Measure Ω) (f μ : ι → ℝ) (P bound δ : ℝ) (hδ : 0 ≤ δ) (hδ' : δ < 1) (trace : Ω → ι → ℝ)
+  (calibration : Ω → ℝ) (coverage : ∀ᵐ (ω : Ω) ∂m, Calipse.RelativeBox μ (trace ω) δ)
+  (cap : (∀ (i : ι), f i / ((1 + δ) / (1 - δ)) ≤ μ i ∧ μ i ≤ (1 + δ) / (1 - δ) * f i) → P ≤ bound) (cutoff : ℝ → ℝ)
+  (mono : Monotone cutoff) (α : ENNReal) (size : m {ω | cutoff P < calibration ω} ≤ α) :
+  m {ω | Calipse.fixedWindowRejects f δ (cutoff bound) (trace ω, calibration ω)} ≤ α
+Calipse.exact_trace_window_risk.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2} [MeasurableSpace Ω]
+  (m : MeasureTheory.Measure Ω) (f μ : ι → ℝ) (P bound : ℝ) (trace : Ω → ι → ℝ) (calibration : Ω → ℝ)
+  (coverage : ∀ᵐ (ω : Ω) ∂m, trace ω = μ) (cap : μ = f → P ≤ bound) (cutoff : ℝ → ℝ) (mono : Monotone cutoff)
+  (α : ENNReal) (size : m {ω | cutoff P < calibration ω} ≤ α) :
+  m {ω | Calipse.fixedWindowRejects f 0 (cutoff bound) (trace ω, calibration ω)} ≤ α
+Calipse.relative_box_mono.{u_1} {ι : Type u_1} {μ y : ι → ℝ} {δ δ' : ℝ} (hμ : ∀ (i : ι), 0 ≤ μ i) (hwidth : δ ≤ δ')
+  (h : Calipse.RelativeBox μ y δ) : Calipse.RelativeBox μ y δ'
+Calipse.reference_figure_one_bounds :
+  0.4262 ≤ Calipse.uniformTail 1 (1 / 4) (Calipse.additiveCutoff (↑(Calipse.noisyFamilyCap 1)) (1 / 4) (1 / 20)) ∧
+    Calipse.uniformTail 1 (1 / 4) (Calipse.additiveCutoff (↑(Calipse.exactFamilyLo 1)) (1 / 4) (1 / 20)) ≤ 0.4349
+Calipse.reference_sensitivity_power_levels :
+  Calipse.uniformTail 1 (1 / 4) (Calipse.additiveCutoff (↑(Calipse.referenceTraceCap 0)) (1 / 4) (1 / 20)) = 0.26628 ∧
+    Calipse.uniformTail 1 (1 / 4) (Calipse.additiveCutoff (↑(Calipse.referenceTraceCap 1)) (1 / 4) (1 / 20)) = 50004e-6
+Calipse.plotted_uniform_80_percent_sd (k : Fin 3) :
+  0.8 ≤ Calipse.uniformBracketPower true ↑(Calipse.noisyFamilyCap k) ↑(Calipse.plottedPrecisionLo k 0) ∧
+    Calipse.uniformBracketPower true ↑(Calipse.exactFamilyLo k) ↑(Calipse.plottedPrecisionHi k 0) < 0.8 ∧
+      0.8 ≤ Calipse.uniformBracketPower false ↑(Calipse.noisyFamilyCap k) ↑(Calipse.plottedPrecisionLo k 1) ∧
+        Calipse.uniformBracketPower false ↑(Calipse.exactFamilyLo k) ↑(Calipse.plottedPrecisionHi k 1) < 0.8
+Calipse.plotted_gaussian_80_percent_sd (k : Fin 3) {z : ℝ} (hz : ↑(ProbabilityTheory.cdf Calipse.normalLaw) z = 0.95) :
+  0.8 ≤ Calipse.gaussianBracketPower (↑(Calipse.noisyFamilyCap k)) (↑(Calipse.plottedPrecisionLo k 2)) z ∧
+    Calipse.gaussianBracketPower (↑(Calipse.exactFamilyLo k)) (↑(Calipse.plottedPrecisionHi k 2)) z < 0.8
+Calipse.additive_uniform_size (p : ℝ) {b α : ℝ} (hb : 0 < b) (hα : 0 ≤ α) (hα' : α ≤ 1) :
+  Calipse.uniformTail p b (Calipse.additiveCutoff p b α) = α
+Calipse.relative_uniform_size {p η α : ℝ} (hp : 0 < p) (hη : 0 < η) (hα : 0 ≤ α) (hα' : α ≤ 1) :
+  Calipse.uniformTail p (η * p) (Calipse.relativeCutoff p η α) = α
+Calipse.gaussian_size {p b z α : ℝ} (hb : 0 < b) (hz : ↑(ProbabilityTheory.cdf Calipse.normalLaw) z = 1 - α) :
+  ((MeasureTheory.Measure.map (fun x => p + b * x) Calipse.normalLaw) (Set.Ioi (p + b * z))).toReal = α
+Calipse.collapsed_gap_forces_small_gain {p f ε : ℝ} (hp : p ≤ 1) (hf : f ≤ p) (hδ : 1 - f ≤ ε) : 0 ≤ 1 - p ∧ 1 - p ≤ ε

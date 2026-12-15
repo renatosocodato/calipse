@@ -12,7 +12,7 @@ bash verify.sh
 bash verify.sh --fresh
 ```
 
-Mathlib and its transitive dependencies are pinned in `lake-manifest.json`. `verify.sh` builds the declarations, checks their transitive axioms and the exact list of 76 checksummed signatures, and replays the local library in Lean's kernel. The wrapper records executable fingerprints and submits a valid and an invalid declaration directly to the kernel. `--fresh` also replays imported declarations. The archive contains source and lockfiles. Build products are generated locally.
+Mathlib and its transitive dependencies are pinned in `lake-manifest.json`. `verify.sh` builds the declarations, checks their transitive axioms and the exact list of 88 checksummed signatures, and replays the local library in Lean's kernel. The wrapper records executable fingerprints and submits a valid and an invalid declaration directly to the kernel. `--fresh` also replays imported declarations. The archive contains source and lockfiles. Build products are generated locally.
 
 ## Main statements
 

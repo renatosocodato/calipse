@@ -1,6 +1,6 @@
 """Render CALIPSE calibration specifications and trace-error sensitivity."""
 
-from fractions import Fraction
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 import json
 
 import matplotlib
@@ -11,9 +11,14 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-from certify_calibration import ALPHA, HERE, bounds
-from certify_trace_sensitivity import plateau_cap
+from certify_calibration import ALPHA, HERE
 from plot_calibration_power import LAWS
+
+
+TRACE_WIDTHS_PERCENT = (0, 0.01, 0.1, 0.1377078247, 0.16)
+TRACE_POWER_LOWER = (0.4262, 0.4262, 0.26628, 0.050004, float(ALPHA))
+TRACE_POWER_UPPER = 0.4349
+SCHUR_CORNER_WIDTH_PERCENT = 0.1377229310
 
 
 def load_certificate(name):
@@ -21,27 +26,11 @@ def load_certificate(name):
 
 
 def trace_panel(ax):
-    source = load_certificate("fcaa_four_moment_intervals.json")
-    target = [
-        (1 - Fraction(hi), 1 - Fraction(lo))
-        for lo, hi in source["moment_intervals"][1:]
-    ]
-    half_width = Fraction("0.25")
-    p0_lower, _ = bounds(target)
-    upper = min(1, ALPHA + (1 - p0_lower) / (2 * half_width))
-    deltas = [Fraction(j, 100000) for j in range(161)]
-    x = [100 * float(delta) for delta in deltas]
-    lower = []
-    for delta in deltas:
-        cap = plateau_cap(target, delta)
-        gap = max(0, 1 - cap) if cap is not None else 0
-        lower.append(float(min(1, ALPHA + gap / (2 * half_width))))
-    upper = float(upper)
-    assert all(float(ALPHA) <= value <= upper for value in lower)
-    assert all(a >= b for a, b in zip(lower, lower[1:]))
-
-    ax.fill_between(x, lower, upper, color="#A44300", alpha=0.16, linewidth=0)
-    ax.plot(x, lower, color="#A44300", lw=1.35)
+    # Endpoints in percent per reading, with power represented as a probability.
+    # Their order and values are checked against the Lean declarations.
+    x, lower, upper = TRACE_WIDTHS_PERCENT, TRACE_POWER_LOWER, TRACE_POWER_UPPER
+    ax.fill_between(x, lower, upper, step="pre", color="#A44300", alpha=0.16, linewidth=0)
+    ax.step(x, lower, where="pre", color="#A44300", lw=1.35)
     ax.axhline(upper, color="#A44300", lw=1.15, ls="--")
     ax.axhline(float(ALPHA), color="#565F68", lw=1, ls=(0, (1.2, 2.2)))
     ax.set(xlim=(0, 0.16), ylim=(0, 0.51),
@@ -49,11 +38,17 @@ def trace_panel(ax):
            ylabel="Optimal exclusion power", title=r"Trace-error sensitivity, $\kappa=1$")
     ax.set_xticks([0, 0.04, 0.08, 0.12, 0.16], ["0", "0.04", "0.08", "0.12", "0.16"])
     ax.set_yticks([0, 0.05, 0.2, 0.35, 0.5], ["0%", "5%", "20%", "35%", "50%"])
-    ax.annotate("Guaranteed gain\nreaches zero",
-                xy=(0.13772, float(ALPHA)), xytext=(0.015, 0.083), fontsize=7.6,
+    ax.annotate("End of Schur\ncertificate",
+                xy=(SCHUR_CORNER_WIDTH_PERCENT, float(ALPHA)), xytext=(0.015, 0.083), fontsize=7.6,
                 arrowprops={"arrowstyle": "-", "color": "#64748B", "lw": 0.7},
                 color="#384653")
     ax.grid(axis="y", color="#E4E9EF", lw=0.55)
+
+
+def rounded_precision_interval(values):
+    lo, hi = map(Decimal, values)
+    return (lo.quantize(Decimal("0.01"), rounding=ROUND_FLOOR),
+            hi.quantize(Decimal("0.01"), rounding=ROUND_CEILING))
 
 
 def precision_panel(ax):
@@ -63,7 +58,8 @@ def precision_panel(ax):
         for offset, key, shape, (_, color, _) in zip(
             (0.19, 0, -0.19), keys, ("o", "s", "D"), LAWS, strict=True
         ):
-            lo, hi = map(float, case["threshold_sd_percent_of_target"][key])
+            bracket = case["threshold_sd_percent_of_target"][key]
+            lo, hi = map(float, rounded_precision_interval(bracket))
             y = group + offset
             ax.plot([lo, hi], [y, y], color=color, lw=1.15)
             ax.plot(lo, y, marker=shape, ms=3.4, mfc=color, mec=color)

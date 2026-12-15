@@ -40,3 +40,7 @@ sh render_calipse.sh
 ```
 
 All inputs are analytic. The power and risk figures apply to the stated measurement laws.
+
+## Cross-check the data sent to the plots
+
+After building Lean, run `python3 -B revisao_lean/alinhamento/verify_figure_bounds.py` from the capsule root. This verifies the Figure 1 power bracket and the Figure 3 noise widths, lower staircase and 18 calibration SD endpoints against the compiled Lean statements. Matplotlib is required to load the plot generators. See the [claim-to-proof map](revisao_lean/alinhamento/CLAIMS.md).
