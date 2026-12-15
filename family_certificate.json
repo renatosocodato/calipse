@@ -1,0 +1,131 @@
+{
+  "false_exclusion_ceiling": "1/20",
+  "relative_trace_error": "1/10000",
+  "time_design": "j*h, j=1..4; kappa=k*sqrt(h)",
+  "parent_source_commit": "6ae39f500ee5ef03c9816a92eed8eb536ccb11f9",
+  "cases": [
+    {
+      "kappa": "0.5",
+      "endpoint_mass": [
+        "0.327281922566",
+        "0.327281922567"
+      ],
+      "largest_enclosed_null_plateau": "0.677860565055",
+      "full_power_for_eta_up_to_at_least": "0.200077346256",
+      "gain_by_calibration_half_width": {
+        "0.1": {
+          "zero_trace_noise": [
+            "0.950000000000",
+            "0.950000000000"
+          ],
+          "bounded_trace_noise": [
+            "0.950000000000",
+            "0.950000000000"
+          ]
+        },
+        "0.25": {
+          "zero_trace_noise": [
+            "0.801840710287",
+            "0.801840710288"
+          ],
+          "bounded_trace_noise": [
+            "0.789241615615",
+            "0.801840710288"
+          ]
+        },
+        "0.5": {
+          "zero_trace_noise": [
+            "0.474558787720",
+            "0.474558787721"
+          ],
+          "bounded_trace_noise": [
+            "0.467102180670",
+            "0.474558787721"
+          ]
+        }
+      }
+    },
+    {
+      "kappa": "1",
+      "endpoint_mass": [
+        "0.192432230302",
+        "0.192432230303"
+      ],
+      "largest_enclosed_null_plateau": "0.811893603078",
+      "full_power_for_eta_up_to_at_least": "0.108687777075",
+      "gain_by_calibration_half_width": {
+        "0.1": {
+          "zero_trace_noise": [
+            "0.950000000000",
+            "0.950000000000"
+          ],
+          "bounded_trace_noise": [
+            "0.950000000000",
+            "0.950000000000"
+          ]
+        },
+        "0.25": {
+          "zero_trace_noise": [
+            "0.471458964241",
+            "0.471458964242"
+          ],
+          "bounded_trace_noise": [
+            "0.460860672460",
+            "0.471458964242"
+          ]
+        },
+        "0.5": {
+          "zero_trace_noise": [
+            "0.279026733939",
+            "0.279026733940"
+          ],
+          "bounded_trace_noise": [
+            "0.272754275537",
+            "0.279026733940"
+          ]
+        }
+      }
+    },
+    {
+      "kappa": "2",
+      "endpoint_mass": [
+        "0.104016070403",
+        "0.104016070404"
+      ],
+      "largest_enclosed_null_plateau": "0.899745828195",
+      "full_power_for_eta_up_to_at_least": "0.055396046357",
+      "gain_by_calibration_half_width": {
+        "0.1": {
+          "zero_trace_noise": [
+            "0.566887583700",
+            "0.566887583701"
+          ],
+          "bounded_trace_noise": [
+            "0.546385236338",
+            "0.566887583701"
+          ]
+        },
+        "0.25": {
+          "zero_trace_noise": [
+            "0.254839372489",
+            "0.254839372490"
+          ],
+          "bounded_trace_noise": [
+            "0.245622720922",
+            "0.254839372490"
+          ]
+        },
+        "0.5": {
+          "zero_trace_noise": [
+            "0.150823302085",
+            "0.150823302086"
+          ],
+          "bounded_trace_noise": [
+            "0.145368549117",
+            "0.150823302086"
+          ]
+        }
+      }
+    }
+  ]
+}
