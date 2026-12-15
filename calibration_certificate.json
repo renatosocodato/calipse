@@ -1,0 +1,82 @@
+{
+  "alpha": "1/20",
+  "relative_trace_error": "1/10000",
+  "plateau_matching_target_bracket": [
+    "0.807567769697",
+    "0.807567769698"
+  ],
+  "rival_plateau_upper": "0.811893603078",
+  "full_power_for_eta_up_to_at_least": "0.108687777075",
+  "power_and_gain_brackets": [
+    {
+      "eta": "0",
+      "power_lower": "1.000000000000",
+      "power_upper": "1.000000000000",
+      "gain_lower": "0.950000000000",
+      "gain_upper": "0.950000000000"
+    },
+    {
+      "eta": "0.001",
+      "power_lower": "1.000000000000",
+      "power_upper": "1.000000000000",
+      "gain_lower": "0.950000000000",
+      "gain_upper": "0.950000000000"
+    },
+    {
+      "eta": "0.005",
+      "power_lower": "1.000000000000",
+      "power_upper": "1.000000000000",
+      "gain_lower": "0.950000000000",
+      "gain_upper": "0.950000000000"
+    },
+    {
+      "eta": "0.01",
+      "power_lower": "1.000000000000",
+      "power_upper": "1.000000000000",
+      "gain_lower": "0.950000000000",
+      "gain_upper": "0.950000000000"
+    },
+    {
+      "eta": "0.02",
+      "power_lower": "1.000000000000",
+      "power_upper": "1.000000000000",
+      "gain_lower": "0.950000000000",
+      "gain_upper": "0.950000000000"
+    },
+    {
+      "eta": "0.05",
+      "power_lower": "1.000000000000",
+      "power_upper": "1.000000000000",
+      "gain_lower": "0.950000000000",
+      "gain_upper": "0.950000000000"
+    },
+    {
+      "eta": "0.1",
+      "power_lower": "1.000000000000",
+      "power_upper": "1.000000000000",
+      "gain_lower": "0.950000000000",
+      "gain_upper": "0.950000000000"
+    },
+    {
+      "eta": "0.25",
+      "power_lower": "0.510860672460",
+      "power_upper": "0.521458964242",
+      "gain_lower": "0.460860672460",
+      "gain_upper": "0.471458964242"
+    },
+    {
+      "eta": "0.5",
+      "power_lower": "0.322754275537",
+      "power_upper": "0.329026733940",
+      "gain_lower": "0.272754275537",
+      "gain_upper": "0.279026733940"
+    },
+    {
+      "eta": "0.9",
+      "power_lower": "0.239151432460",
+      "power_upper": "0.243501298249",
+      "gain_lower": "0.189151432460",
+      "gain_upper": "0.193501298249"
+    }
+  ]
+}

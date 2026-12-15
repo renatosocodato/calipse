@@ -1,0 +1,29 @@
+{
+  "parent_submission": "FCAA-D-26-00988",
+  "source": "https://github.com/renatosocodato/moment-margin/releases/tag/v1.0.0",
+  "parent_commit": "6ae39f500ee5ef03c9816a92eed8eb536ccb11f9",
+  "certificate_source": "python/08b_intervalos_racionais.json",
+  "local_source_sha256": "561b7b92ba480a4fd2f2377e43d216aaccc9ab92074d5539ff8dfb80fdb0dc7a",
+  "moment_intervals": [
+    [
+      "1.000000000000000",
+      "1.000000000000000"
+    ],
+    [
+      "0.427583576155807",
+      "0.427583576155808"
+    ],
+    [
+      "0.336204002446341",
+      "0.336204002446342"
+    ],
+    [
+      "0.287341249533456",
+      "0.287341249533457"
+    ],
+    [
+      "0.255395676310505",
+      "0.255395676310506"
+    ]
+  ]
+}
