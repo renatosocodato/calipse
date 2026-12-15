@@ -1,6 +1,8 @@
-# PRISM: How Peak Normalization Limits Relaxation-Mode Discrimination
+# Calibration in Peak-Normalized Spectral Exclusion
 
-**PRISM** stands for **P**eak **R**etention **i**n **S**pectral **M**odel discrimination.
+*What the Peak Conceals: Calibration and the Limits of Relaxation-Mode Testing*
+
+**CALIPSE** stands for **Cali**bration in **P**eak-Normalized **S**pectral **E**xclusion.
 
 At the $2n$-reading ambiguity threshold, a finite-mode rival reproduces the unnormalized response with a lower plateau than the target. For every fixed FCAA target and design, the fraction of plateau missing from that rival controls how much calibrated absolute readings gain over peak ratios. The gain is strictly positive at every fixed target with sufficiently small trace error, yet it can be arbitrarily small across the family for any fixed positive calibration error. With exact trace readings the power curve is explicit. With bounded trace error, the same curve yields certified two-sided bounds. The scientific inputs are the [FCAA parent](https://github.com/renatosocodato/moment-margin/releases/tag/v1.0.0) and its certificates.
 

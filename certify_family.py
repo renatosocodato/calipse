@@ -1,4 +1,4 @@
-"""Reproduce the finite PRISM comparison within the FCAA half-order family."""
+"""Reproduce the finite CALIPSE comparison within the FCAA half-order family."""
 
 from fractions import Fraction
 import json
