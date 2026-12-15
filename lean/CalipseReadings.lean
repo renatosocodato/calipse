@@ -1,7 +1,7 @@
 import CalipseSpectralLaw
 import CalipseFamilyData
 import CalipseUniformPlateau
-import CalipseExperiment
+import CalipseAssumptions
 
 /-! Connect the analytic family, the uniform-grid rival and the exact
 Schur value to the same four observed time indices. -/
@@ -102,14 +102,10 @@ theorem family_absolute_match (k : Fin 3) :
   exact ⟨a,x,fun i => hsupport _ (e i).2,
     fun _ _ h => e.injective (Subtype.ext h), he.symm ▸ ⟨hp,hp'⟩,hmean,hSchur.1,hSchur.2⟩
 
-/-- The rescaled four-reading null has the target plateau and the same
-law for the retained normalized record under multiplicative noise. -/
-theorem four_ratio_matched_law {Ω : Type*} [MeasurableSpace Ω] (m : Measure Ω)
-    (k : Fin 3) (δ : ℝ) (noise : Ω → Fin 4 → ℝ) (calibration : Ω → ℝ) :
-    ∃ (a x : Fin 2 → ℝ), (∀ i, 0 < a i ∧ x i ∈ Ioo (0 : ℝ) 1) ∧ (∑ i,a i) = 1 ∧
-      Measure.map (fun ω => (ratios (observe (fun i : Fin 4 =>
-        uniformStep a x (i.val+1)) (noise ω) δ), calibration ω)) m =
-      Measure.map (fun ω => (ratios (observe (familyReads k) (noise ω) δ),calibration ω)) m := by
+private theorem family_proportional_match (k : Fin 3) :
+    ∃ (a x : Fin 2 → ℝ) (scale : ℝ), 0 < scale ∧
+      (∀ i, 0 < a i ∧ x i ∈ Ioo (0 : ℝ) 1) ∧ (∑ i,a i) = 1 ∧
+      (∀ i : Fin 4, uniformStep a x (i.val+1) = scale * familyReads k i) := by
   obtain ⟨a,x,ha,_,hp,hm,_,_⟩ := family_absolute_match k
   let scale := (∑ i,a i)⁻¹
   have hs : 0 < scale := inv_pos.mpr hp.1
@@ -123,9 +119,37 @@ theorem four_ratio_matched_law {Ω : Type*} [MeasurableSpace Ω] (m : Measure Ω
     intro j _
     unfold b
     ring
-  refine ⟨b,x, fun i => ⟨mul_pos hs (ha i).1,(ha i).2⟩,hb,?_⟩
+  exact ⟨b, x, scale, hs, fun i => ⟨mul_pos hs (ha i).1, (ha i).2⟩, hb, he⟩
+
+/-- The rescaled four-reading null has the target plateau and the same
+law for the retained normalized record under multiplicative noise. -/
+theorem four_ratio_matched_law {Ω : Type*} [MeasurableSpace Ω] (m : Measure Ω)
+    (k : Fin 3) (δ : ℝ) (noise : Ω → Fin 4 → ℝ) (calibration : Ω → ℝ) :
+    ∃ (a x : Fin 2 → ℝ), (∀ i, 0 < a i ∧ x i ∈ Ioo (0 : ℝ) 1) ∧ (∑ i,a i) = 1 ∧
+      Measure.map (fun ω => (ratios (observe (fun i : Fin 4 =>
+        uniformStep a x (i.val+1)) (noise ω) δ), calibration ω)) m =
+      Measure.map (fun ω => (ratios (observe (familyReads k) (noise ω) δ),calibration ω)) m := by
+  obtain ⟨a, x, scale, hs, ha, hp, he⟩ := family_proportional_match k
+  refine ⟨a, x, ha, hp, ?_⟩
   simp_rw [he]
   exact proportional_pushforward m (familyReads k) noise δ hs calibration
+
+/-- The ratio-matched null also works across distinct probability spaces
+with the same joint multiplier and calibration law. -/
+theorem four_ratio_matched_joint_law {Ω₀ Ω₁ : Type*} [MeasurableSpace Ω₀] [MeasurableSpace Ω₁]
+    (m₀ : Measure Ω₀) (m₁ : Measure Ω₁) (k : Fin 3) (δ : ℝ)
+    (input₀ : Ω₀ → (Fin 4 → ℝ) × ℝ) (input₁ : Ω₁ → (Fin 4 → ℝ) × ℝ)
+    (h₀ : Measurable input₀) (h₁ : Measurable input₁)
+    (hJoint : Measure.map input₀ m₀ = Measure.map input₁ m₁) :
+    ∃ (a x : Fin 2 → ℝ), (∀ i, 0 < a i ∧ x i ∈ Ioo (0 : ℝ) 1) ∧ (∑ i,a i) = 1 ∧
+      Measure.map (fun ω => (ratios (observe (fun i : Fin 4 =>
+        uniformStep a x (i.val+1)) (input₀ ω).1 δ), (input₀ ω).2)) m₀ =
+      Measure.map (fun ω => (ratios (observe (familyReads k) (input₁ ω).1 δ),
+        (input₁ ω).2)) m₁ := by
+  obtain ⟨a, x, scale, hs, ha, hp, he⟩ := family_proportional_match k
+  refine ⟨a, x, ha, hp, ?_⟩
+  simp_rw [he]
+  exact proportional_shared_joint_law m₀ m₁ (familyReads k) δ hs input₀ input₁ h₀ h₁ hJoint
 
 #print axioms four_ratio_matched_law
 

@@ -1,4 +1,5 @@
 import CalipseExperiment
+import CalipseAssumptions
 import CalipseUniformPlateau
 import CalipseFourData
 import CalipseFive
@@ -57,7 +58,11 @@ elab "#check_calipse_foundations" : command => do
     `Calipse.five_target_test_power, `Calipse.five_target_test_risk,
     `Calipse.late_reading_tends_to_plateau, `Calipse.five_analytic_reading_link,
     `Calipse.reference_plateau_constants, `Calipse.gaussian_power_decreases_with_sd,
-    `Calipse.uniform_power_decreases_with_sd, `Calipse.reference_additive_contrast_at_two]
+    `Calipse.uniform_power_decreases_with_sd, `Calipse.reference_additive_contrast_at_two,
+    `Calipse.relative_observation_coverage, `Calipse.nonnegative_zero_peak,
+    `Calipse.proportional_shared_joint_law, `Calipse.shared_joint_of_independent_marginals,
+    `Calipse.independent_trace_event_risk, `Calipse.risk_with_coverage_failure,
+    `Calipse.calibration_cutoffs_monotone, `Calipse.four_ratio_matched_joint_law]
   for name in roots do
     unless (← getEnv).contains name do
       throwError "Missing audited declaration {name}"

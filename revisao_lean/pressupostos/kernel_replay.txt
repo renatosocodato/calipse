@@ -1,0 +1,259 @@
+Source commit 882289073cd6a6e09f7b7a5da60bed567245f0f7
+Mathlib source revision 81a5d257c8e410db227a6665ed08f64fea08e997
+2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e  lean-toolchain
+b51c5a2a898630d1ec3cff67f712a205abdf1a9d93def3dc11356f4f96055e7a  lake-manifest.json
+7671d65686a9c37ae1073497b7e750703ce7ec611fe610a954e3d36403a207fd  ../revisao_lean/pressupostos/enunciados.txt
+Lean (version 4.32.0, arm64-apple-darwin24.6.0, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+Lake version 5.0.0-src+8c9756b (Lean version 4.32.0)
+1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554  lean
+58261a1a2fa1a362376c71e02ca854a093e71cc5e6ea64b287a931cb2565273d  lake
+4c4f966e8c42ae7a7ce6d7f5999de8c1b1fbc920040f72e60d2086aa25ceec01  leanchecker
+CALIPSE kernel controls: accepted valid proof and rejected type mismatch
+ℹ [1266/1270] Built AlternatingCorner (2.5s)
+info: AlternatingCorner.lean:240:0: 'AlternatingCorner.square_coeff_alternates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingCorner.lean:241:0: 'AlternatingCorner.square_coeff_strictly_alternates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingCorner.lean:242:0: 'AlternatingCorner.increment_eq_reading_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingCorner.lean:243:0: 'AlternatingCorner.node_corner_minimizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlternatingCorner.lean:244:0: 'AlternatingCorner.node_corner_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1268/1283] Built StatementAudit (1.4s)
+info: StatementAudit.lean:112:0: 'ManuscriptAudit.alternating_corner_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StatementAudit.lean:113:0: 'ManuscriptAudit.zero_node_nonuniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StatementAudit.lean:114:0: 'ManuscriptAudit.reverse_parity_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1301/1334] Built RivalExclusion (1.4s)
+info: RivalExclusion.lean:139:0: 'RivalExclusion.node_functional_eq_hankel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RivalExclusion.lean:140:0: 'RivalExclusion.excludes_rival' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2705/2714] Built FirstContact (5.7s)
+ℹ [2710/2715] Built CaputoRational (1.8s)
+info: CaputoRational.lean:202:0: 'CaputoRational.undisplaced_localizing_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CaputoRational.lean:254:0: 'CaputoRational.target_leading_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CaputoRational.lean:255:0: 'CaputoRational.determinant_at_bracket_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CaputoRational.lean:256:0: 'CaputoRational.localizing_leading_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CaputoRational.lean:257:0: 'CaputoRational.half_distance_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2713/2722] Built BoundaryRealization (2.5s)
+info: BoundaryRealization.lean:444:0: 'BoundaryRealization.boundary_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoundaryRealization.lean:445:0: 'BoundaryRealization.recover_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoundaryRealization.lean:446:0: 'BoundaryRealization.realize_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoundaryRealization.lean:447:0: 'BoundaryRealization.boundary_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoundaryRealization.lean:448:0: 'BoundaryRealization.singular_localizing_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoundaryRealization.lean:449:0: 'BoundaryRealization.corner_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoundaryRealization.lean:450:0: 'BoundaryRealization.localizing_nonsingular_on_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2718/2722] Built IntervalCertificates (1.8s)
+info: IntervalCertificates.lean:152:0: 'IntervalCertificates.even_mul_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IntervalCertificates.lean:153:0: 'IntervalCertificates.even_mul_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IntervalCertificates.lean:154:0: 'IntervalCertificates.odd_mul_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IntervalCertificates.lean:155:0: 'IntervalCertificates.odd_to_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2720/2731] Built HausdorffDual (1.9s)
+info: HausdorffDual.lean:127:0: 'HausdorffDual.compact_moment_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HausdorffDual.lean:128:0: 'HausdorffDual.finite_atomic_of_polynomialPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2724/2731] Built IntervalExternalFactors (1.5s)
+info: IntervalExternalFactors.lean:59:0: 'IntervalExternalFactors.left_root_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IntervalExternalFactors.lean:60:0: 'IntervalExternalFactors.right_root_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2726/2731] Built IntervalFactors (1.6s)
+ℹ [2729/2775] Built IntervalQuadratics (1.9s)
+info: IntervalQuadratics.lean:75:0: 'IntervalQuadratics.irreducible_quadratic_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IntervalQuadratics.lean:76:0: 'IntervalQuadratics.irreducible_quadratic_eval_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: IntervalQuadratics.lean:77:0: 'IntervalQuadratics.irreducible_quadratic_interval_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3017/3028] Built AtomicAggregation (1.1s)
+info: AtomicAggregation.lean:48:0: 'AtomicAggregation.aggregate_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3020/3030] Built SharpBoundary (2.0s)
+info: SharpBoundary.lean:131:0: 'SharpBoundary.first_singular_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3022/3030] Built MarkovLukacs (2.5s)
+info: MarkovLukacs.lean:117:0: 'MarkovLukacs.interval_nonneg_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3024/3030] Built BoundaryUniqueness (1.7s)
+info: BoundaryUniqueness.lean:138:0: 'BoundaryUniqueness.unique_boundary_rival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoundaryUniqueness.lean:139:0: 'BoundaryUniqueness.unique_rival_of_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3026/3035] Built HausdorffCriterion (2.3s)
+info: HausdorffCriterion.lean:144:0: 'HausdorffCriterion.polynomial_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HausdorffCriterion.lean:145:0: 'HausdorffCriterion.hausdorff_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HausdorffCriterion.lean:146:0: 'HausdorffCriterion.hausdorff_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3029/3037] Built MachineCheckedBoundary (1.0s)
+info: MachineCheckedBoundary.lean:33:0: 'MachineCheckedBoundary.first_singular_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3031/3039] Built TargetPositivity (2.1s)
+info: TargetPositivity.lean:101:0: 'TargetPositivity.target_matrices_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3033/3039] Built CaputoExpBound (1.9s)
+info: CaputoExpBound.lean:61:0: 'CaputoExpBound.exp_taylor_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CaputoExpBound.lean:62:0: 'CaputoExpBound.five_sample_exp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3035/3039] Built UniformSharp (2.7s)
+info: UniformSharp.lean:113:0: 'UniformSharp.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UniformSharp.lean:114:0: 'UniformSharp.sharp_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UniformSharp.lean:115:0: 'UniformSharp.target_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3037/3088] Built CaputoErfBound (1.7s)
+info: CaputoErfBound.lean:86:0: 'CaputoErfBound.scalar_series_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CaputoErfBound.lean:87:0: 'CaputoErfBound.five_sample_series_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3072/3090] Built CaputoBracket (2.5s)
+info: CaputoBracket.lean:84:0: 'CaputoBracket.first_zero_in_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3076/3094] Built CaputoUniformLink (2.1s)
+info: CaputoUniformLink.lean:70:0: 'CaputoUniformLink.five_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CaputoUniformLink.lean:71:0: 'CaputoUniformLink.rayDet_eq_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CaputoUniformLink.lean:72:0: 'CaputoUniformLink.first_uniform_singularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3080/3098] Built CalipseTrace (1.5s)
+info: CalipseTrace.lean:157:0: 'Calipse.recover_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseTrace.lean:158:0: 'Calipse.expanded_target_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseTrace.lean:159:0: 'Calipse.normalization_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseTrace.lean:160:0: 'Calipse.proportional_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3082/3098] Built CalipseExperiment (1.4s)
+info: CalipseExperiment.lean:68:0: 'Calipse.proportional_pushforward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseExperiment.lean:69:0: 'Calipse.equal_record_risk_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseExperiment.lean:70:0: 'Calipse.calibrated_exclusion_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseExperiment.lean:71:0: 'Calipse.calibrated_exclusion_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3084/3100] Built CalipseUniformRival (2.1s)
+info: CalipseUniformRival.lean:98:0: 'Calipse.first_endpoint_subtraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseUniformRival.lean:99:0: 'Calipse.uniform_absolute_rival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseUniformRival.lean:100:0: 'Calipse.uniform_probability_rival' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3087/3100] Built CaputoErfIdentity (2.1s)
+info: CaputoErfIdentity.lean:86:0: 'CaputoErfIdentity.erf_sqrt_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CaputoErfIdentity.lean:100:0: 'CaputoErfIdentity.five_sample_erf_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CaputoErfIdentity.lean:101:0: 'CaputoErfIdentity.unit_integral_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CaputoErfIdentity.lean:102:0: 'CaputoErfIdentity.erf_sqrt_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3089/3100] Built CalipseMatrix (1.9s)
+info: CalipseMatrix.lean:89:0: 'Calipse.sym2_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseMatrix.lean:90:0: 'Calipse.momentMatrix3_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3092/3103] Built CalipsePower (2.1s)
+info: CalipsePower.lean:121:0: 'Calipse.additive_uniform_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipsePower.lean:122:0: 'Calipse.relative_uniform_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipsePower.lean:123:0: 'Calipse.additive_uniform_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipsePower.lean:124:0: 'Calipse.relative_uniform_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipsePower.lean:125:0: 'Calipse.most_powerful_of_density_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3094/3105] Built CaputoPiBound (2.3s)
+info: CaputoPiBound.lean:74:0: 'CaputoPiBound.pi_decimal_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CaputoPiBound.lean:76:0: 'CaputoPiBound.machin_pi_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3096/3105] Built CalipseScaledInputs (5.5s)
+info: CalipseScaledInputs.lean:165:0: 'Calipse.scaled_readout_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseScaledInputs.lean:167:0: 'Calipse.scaled_step_interval_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3097/3107] Built CaputoMomentAssembly (2.6s)
+info: CaputoMomentAssembly.lean:127:0: 'CaputoMomentAssembly.caputo_moment_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3099/3107] Built CalipseSchur (1.0s)
+info: CalipseSchur.lean:117:0: 'Calipse.rectangular_schur_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseSchur.lean:145:0: 'Calipse.schur_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseSchur.lean:146:0: 'Calipse.schur_objective_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseSchur.lean:147:0: 'Calipse.schur_cap_from_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseSchur.lean:148:0: 'Calipse.schur_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3101/3107] Built CaputoVerified (1.9s)
+info: CaputoVerified.lean:29:0: 'CaputoVerified.analytic_half_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3103/3107] Built CalipseFourData (3.9s)
+info: CalipseFourData.lean:225:0: 'Calipse.four_schur_closed_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFourData.lean:226:0: 'Calipse.reference_box_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFourData.lean:228:0: 'Calipse.reference_vertex_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFourData.lean:229:0: 'Calipse.reference_exact_schur_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFourData.lean:230:0: 'Calipse.four_read_power_at_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3105/3169] Built CalipseFive (3.7s)
+info: CalipseFive.lean:97:0: 'Calipse.five_analytic_reading_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFive.lean:263:0: 'Calipse.caputo_five_pointwise_power_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFive.lean:264:0: 'Calipse.two_mode_five_pointwise_risk_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFive.lean:266:0: 'Calipse.analytic_observe_target_power_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFive.lean:267:0: 'Calipse.twoMode_observe_null_risk_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFive.lean:269:0: 'Calipse.caputo_target_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFive.lean:270:0: 'Calipse.caputo_no_ratio_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFive.lean:271:0: 'Calipse.ratio_rule_null_risk_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFive.lean:272:0: 'Calipse.ratio_rule_target_power_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFive.lean:334:0: 'Calipse.five_target_test_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFive.lean:335:0: 'Calipse.five_target_test_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFive.lean:336:0: 'Calipse.five_target_test_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFive.lean:337:0: 'Calipse.five_target_test_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3223/3231] Built CalipseExponential (2.1s)
+info: CalipseExponential.lean:311:0: 'Calipse.exponential_stationary_zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseExponential.lean:419:0: 'Calipse.nonnegative_exponential_interior_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseExponential.lean:421:0: 'Calipse.arbitrary_visible_weights_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseExponential.lean:423:0: 'Calipse.exponential_distinct_zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3226/3235] Built CalipseUniformPlateau (1.0s)
+info: CalipseUniformPlateau.lean:93:0: 'Calipse.uniform_step_le_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseUniformPlateau.lean:94:0: 'Calipse.plateau_block_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseUniformPlateau.lean:95:0: 'Calipse.plateau_from_matching_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseUniformPlateau.lean:96:0: 'Calipse.matching_plateaus_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3229/3235] Built CalipseEndpoint (1.9s)
+info: CalipseEndpoint.lean:65:0: 'Calipse.compact_endpoint_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3231/3235] Built CalipseLaws (2.6s)
+info: CalipseLaws.lean:108:0: 'Calipse.uniform_tail_is_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseLaws.lean:205:0: 'Calipse.normal_tail_location_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseLaws.lean:206:0: 'Calipse.standard_normal_tail_cdf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseLaws.lean:207:0: 'Calipse.gaussian_power_at_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseLaws.lean:209:0: 'Calipse.ordered_uniform_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseLaws.lean:210:0: 'Calipse.gaussian_likelihood_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseLaws.lean:211:0: 'Calipse.gaussian_density_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseLaws.lean:212:0: 'Calipse.gaussian_standardized_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3233/3243] Built CalipseProduct (1.0s)
+info: CalipseProduct.lean:57:0: 'Calipse.independent_test_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseProduct.lean:58:0: 'Calipse.independent_record_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseProduct.lean:59:0: 'Calipse.randomized_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3240/3243] Built CalipseAssumptions (1.5s)
+ℹ [3241/3244] Built CalipseMomentHull (2.1s)
+info: CalipseMomentHull.lean:190:0: 'Calipse.removed_endpoint_off_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseMomentHull.lean:191:0: 'Calipse.curve_hull_interior_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseMomentHull.lean:192:0: 'Calipse.curve_frontier_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseMomentHull.lean:193:0: 'Calipse.compact_curve_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseMomentHull.lean:194:0: 'Calipse.curve_barycenter_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3243/3251] Built CalipseArbitraryCurve (2.5s)
+info: CalipseArbitraryCurve.lean:289:0: 'Calipse.arbitrary_times_closed_rival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseArbitraryCurve.lean:291:0: 'Calipse.sampling_support_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseArbitraryCurve.lean:293:0: 'Calipse.finite_sampling_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3246/3251] Built CalipseRamp (1.7s)
+info: CalipseRamp.lean:92:0: 'Calipse.closed_visible_weights_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3247/3252] Built CalipseProbeSign (1.6s)
+info: CalipseProbeSign.lean:75:0: 'Calipse.finite_stationary_nonzero_second_keep_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3248/3252] Built CalipseEndpointGap (2.1s)
+info: CalipseEndpointGap.lean:85:0: 'Calipse.plateau_gap_variational' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3249/3252] Built CalipseNormalizedLimit (2.3s)
+info: CalipseNormalizedLimit.lean:183:0: 'Calipse.normalized_weights_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseNormalizedLimit.lean:214:0: 'Calipse.normalizedNode_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseNormalizedLimit.lean:215:0: 'Calipse.compact_fiber_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseNormalizedLimit.lean:341:0: 'Calipse.normalized_plateau_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3250/3252] Built CalipseInteriorProbe (2.7s)
+info: CalipseInteriorProbe.lean:266:0: 'Calipse.arbitrary_times_interior_rival' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseInteriorProbe.lean:268:0: 'Calipse.one_sign_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3251/3254] Built CalipseSpectralLaw (2.5s)
+info: CalipseSpectralLaw.lean:305:0: 'Calipse.half_order_measure_infinite_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseSpectralLaw.lean:306:0: 'Calipse.half_order_mean_from_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseSpectralLaw.lean:308:0: 'Calipse.half_order_spectral_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3252/3254] Built CalipseNormalIntegral (2.3s)
+info: CalipseNormalIntegral.lean:114:0: 'Calipse.standard_cdf_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseNormalIntegral.lean:115:0: 'Calipse.standard_cdf_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseNormalIntegral.lean:116:0: 'Calipse.standard_cdf_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseNormalIntegral.lean:117:0: 'Calipse.standard_cdf_erf_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3253/3258] Built CalipseGain (2.1s)
+info: CalipseGain.lean:63:0: 'Calipse.late_reading_tends_to_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseGain.lean:65:0: 'Calipse.additive_strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseGain.lean:66:0: 'Calipse.relative_strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseGain.lean:67:0: 'Calipse.gaussian_strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3254/3258] Built CalipseCrossings (2.7s)
+info: CalipseCrossings.lean:73:0: 'Calipse.bell_slope_has_no_three_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseCrossings.lean:74:0: 'Calipse.additive_contrast_two_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3255/3258] Built CalipseFamilyData (6.1s)
+info: CalipseFamilyData.lean:193:0: 'Calipse.reference_trace_sensitivity_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFamilyData.lean:194:0: 'Calipse.reference_trace_sensitivity_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFamilyData.lean:196:0: 'Calipse.exact_family_schur_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseFamilyData.lean:197:0: 'Calipse.family_expanded_box_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3256/3260] Built CalipseNormalData (6.5s)
+info: CalipseNormalData.lean:191:0: 'Calipse.gaussian_quantile_95' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseNormalData.lean:192:0: 'Calipse.gaussian_quantile_95_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseNormalData.lean:193:0: 'Calipse.gaussian_quantile_80_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseNormalData.lean:194:0: 'Calipse.reference_additive_two_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseNormalData.lean:196:0: 'Calipse.normal_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3258/3262] Built CalipseSpecifications (4.1s)
+info: CalipseSpecifications.lean:151:0: 'Calipse.gaussian_figure_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseSpecifications.lean:152:0: 'Calipse.additive_uniform_figure_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseSpecifications.lean:153:0: 'Calipse.gaussian_80_percent_sd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseSpecifications.lean:154:0: 'Calipse.uniform_80_percent_sd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3260/3282] Built CalipseConstitutive (2.5s)
+info: CalipseConstitutive.lean:189:0: 'Calipse.half_order_constitutive_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseConstitutive.lean:190:0: 'Calipse.half_order_zero_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3275/3282] Built CalipseReadings (2.3s)
+info: CalipseReadings.lean:154:0: 'Calipse.four_ratio_matched_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseReadings.lean:156:0: 'Calipse.family_absolute_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseReadings.lean:157:0: 'Calipse.family_noisy_compatible_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3277/3282] Built CalipseEnvelope (2.3s)
+info: CalipseEnvelope.lean:149:0: 'Calipse.pair_uniform_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseEnvelope.lean:150:0: 'Calipse.pair_gaussian_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3279/3282] Built CalipseDecision (2.3s)
+info: CalipseDecision.lean:67:0: 'Calipse.fixed_window_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseDecision.lean:68:0: 'Calipse.fixed_window_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CalipseDecision.lean:69:0: 'Calipse.fixed_window_compound_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3281/3282] Built CalipseAudit (1.9s)
+info: CalipseAudit.lean:75:0: CALIPSE reviewed 76 transitive axiom sets
+Build completed successfully (3282 jobs).
+../revisao_lean/pressupostos/enunciados.txt: OK
+Verified 76 named and checksummed CALIPSE signatures and the rational trace-width bracket.
+replaying CalipseAudit with --fresh
+CALIPSE verification completed (--fresh).
+Source-only build and fresh kernel replay exit status 0
+Negative controls passed: rejected altered signature bytes and replaced audit root.
+Seven JSON certificates and the independent assumption report reproduced exactly. Six regenerated figure files match byte for byte. Manuscript rebuilt with ascending first use of figures, panels and tables.

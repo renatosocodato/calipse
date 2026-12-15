@@ -186,3 +186,6 @@ name = "CalipseReadings"
 
 [[lean_lib]]
 name = "CalipseDecision"
+
+[[lean_lib]]
+name = "CalipseAssumptions"

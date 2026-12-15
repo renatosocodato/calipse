@@ -1,0 +1,41 @@
+{
+  "uniform_spectrum_check": {
+    "rival_plateau": "8/9",
+    "additive_calibration_power": "49/180"
+  },
+  "five_reading_null": {
+    "corners_with_compatible_singular_mean": 32,
+    "worst_normalized_distance_as_fraction_of_bound": "430/451"
+  },
+  "dependence": {
+    "shared_marginals_distinct_ratio_calibration_event": [
+      "3/8",
+      "1/8"
+    ],
+    "calibration_tail_marginal_and_conditional": [
+      "1/20",
+      "1"
+    ],
+    "dependent_same_trace_rule_pair": {
+      "risk": "0",
+      "power": "1"
+    }
+  },
+  "scale_and_coverage": {
+    "unknown_baseline_ratios": [
+      "2/3",
+      "3/5"
+    ],
+    "fixed_additive_error_ratio_supports": [
+      [
+        "3/8",
+        "5/8"
+      ],
+      [
+        "7/16",
+        "9/16"
+      ]
+    ],
+    "disjoint_tail_and_coverage_failure_bound_attained": true
+  }
+}

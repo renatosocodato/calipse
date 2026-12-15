@@ -12,7 +12,7 @@ bash verify.sh
 bash verify.sh --fresh
 ```
 
-Mathlib and its transitive dependencies are pinned in `lake-manifest.json`. `verify.sh` builds the declarations, checks their transitive axioms and the exact list of 68 checksummed signatures, and replays the local library in Lean's kernel. `--fresh` also replays imported declarations. The archive contains source and lockfiles. Build products are generated locally.
+Mathlib and its transitive dependencies are pinned in `lake-manifest.json`. `verify.sh` builds the declarations, checks their transitive axioms and the exact list of 76 checksummed signatures, and replays the local library in Lean's kernel. The wrapper records executable fingerprints and submits a valid and an invalid declaration directly to the kernel. `--fresh` also replays imported declarations. The archive contains source and lockfiles. Build products are generated locally.
 
 ## Main statements
 
@@ -27,3 +27,5 @@ Mathlib and its transitive dependencies are pinned in `lake-manifest.json`. `ver
 | Calibration curves and tolerances | `reference_additive_contrast_at_two`, `reference_additive_two_crossings`, `gaussian_figure_ranges`, `additive_uniform_figure_ranges`, `reference_trace_sensitivity_cap`, `reference_trace_sensitivity_witness`, `gaussian_80_percent_sd`, `uniform_80_percent_sd`, monotonicity in SD |
 
 The [statement map](../revisao_lean/ESCOPO.md) records the correspondence to sections and figures. The measurement laws are assumptions of the experiment. The results are conditional on those laws and use analytic inputs.
+
+The [assumption map](../revisao_lean/pressupostos/ASSUMPTIONS.md) links acquisition assumptions to their consequences and counterexamples. Run the independent exact checks from the capsule root with `python3 -B revisao_lean/pressupostos/verify_assumptions.py`. The root [reproduction guide](../CAPSULE.md) describes the archive contents and Python figure workflow.
