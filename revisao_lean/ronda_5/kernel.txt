@@ -1,0 +1,6 @@
+info: CalipseAudit.lean:70:0: CALIPSE reviewed 68 transitive axiom sets
+Build completed successfully (3281 jobs).
+replaying CalipseAudit with --fresh
+Kernel verification exit status 0
+../revisao_lean/enunciados.txt: OK
+Verified 68 named and checksummed CALIPSE signatures and the rational trace-width bracket.

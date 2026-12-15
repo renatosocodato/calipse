@@ -1,0 +1,5 @@
+{
+  "cut_below_target_support": 26,
+  "gaussian_alpha_by_quadrature": "0.05",
+  "uniform_support_cases": 54
+}

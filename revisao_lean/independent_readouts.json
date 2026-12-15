@@ -1,0 +1,41 @@
+{
+  "working_decimal_precision": 65,
+  "reading_integral_and_atomic_reconstruction": {
+    "0.5": {
+      "endpoint_mass": "0.327281922566162711286465",
+      "maximum_reading_residual": "0.0"
+    },
+    "1": {
+      "endpoint_mass": "0.192432230302791372774512",
+      "maximum_reading_residual": "0.0"
+    },
+    "2": {
+      "endpoint_mass": "0.104016070403681264732447",
+      "maximum_reading_residual": "1.186946e-66"
+    }
+  },
+  "additive_law_cross_checks": {
+    "0.085": {
+      "uniform": "0.7035341174475098",
+      "gaussian": "0.7320599250071757"
+    },
+    "0.145": {
+      "uniform": "0.4331062067795747",
+      "gaussian": "0.37534305677475"
+    }
+  },
+  "gaussian_exact_trace_80_percent_sd": "7.73915849131924213",
+  "maximum_index_switch_example": {
+    "mean": [
+      "0.99999",
+      "1"
+    ],
+    "relative_error_half_width": "0.0001",
+    "error_signs": [
+      1,
+      -1
+    ],
+    "mean_peak_index_one_based": 2,
+    "observed_peak_index_one_based": 1
+  }
+}

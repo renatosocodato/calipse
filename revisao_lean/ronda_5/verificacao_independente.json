@@ -1,0 +1,24 @@
+{
+  "review_snapshot_sha256": "b82d24daaa2d2dc1c0f2b95cfee8d1db370d140e8451938156fdc99414ed39d4",
+  "manifest_files_verified": 75,
+  "source_only_build_jobs": 3281,
+  "audited_signatures": 68,
+  "foundation_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "checked_statement_sha256": "291a73fe57430d45808ead0f5f67005f0085f43b9d4c367c702a7107bc2e2c78",
+  "modified_statement_file_rejected": true,
+  "missing_audit_declaration_rejected": true,
+  "relative_trace_widths_match_manuscript": [
+    "0.1377078247",
+    "0.1377229310"
+  ],
+  "three_figures_nine_panels_in_first_use_order": true,
+  "sufficient_five_reading_tolerance_percent": "0.011875549",
+  "fresh_leanchecker_exit_status": 0,
+  "package_signature_gate_exit_status": 0,
+  "lean_version": "4.32.0",
+  "mathlib_commit": "81a5d257c8e410db227a6665ed08f64fea08e997"
+}

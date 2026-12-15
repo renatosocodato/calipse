@@ -3,6 +3,7 @@
 Calibration in Peak-Normalized Spectral Exclusion, by Renato Socodato.
 
 - [Manuscript PDF](output/pdf/calipse-manuscript.pdf)
+- [Lean 4 proofs](lean/README.md)
 - [Four-reading derivation](04_PLATEAU_CALIBRATION.md)
 - [Family result](05_CALIPSE_FCAA_FAMILY.md)
 - [Additive calibration](06_ADDITIVE_CALIBRATION.md)

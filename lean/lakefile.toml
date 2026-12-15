@@ -1,0 +1,188 @@
+name = "calipse-proof"
+version = "1.0.0"
+defaultTargets = ["AlternatingCorner", "StatementAudit", "RivalExclusion", "FirstContact", "BoundaryRealization", "CaputoRational", "HausdorffDual", "IntervalCertificates", "IntervalFactors", "IntervalExternalFactors", "IntervalQuadratics", "MarkovLukacs", "HausdorffCriterion", "AtomicAggregation", "SharpBoundary", "MachineCheckedBoundary", "BoundaryUniqueness", "TargetPositivity", "UniformSharp", "CaputoExpBound", "CaputoErfBound", "CaputoPiBound", "CaputoErfIdentity", "CaputoMomentAssembly", "CaputoBracket", "CaputoUniformLink", "CaputoVerified", "CalipseTrace", "CalipseExperiment", "CalipseUniformRival", "CalipseMatrix", "CalipsePower", "CalipseFive", "CalipseSchur", "CalipseFourData", "CalipseLaws", "CalipseExponential", "CalipseUniformPlateau", "CalipseEndpoint", "CalipseProduct", "CalipseMomentHull", "CalipseScaledInputs", "CalipseAudit", "CalipseArbitraryCurve", "CalipseFamilyData", "CalipseNormalIntegral", "CalipseProbeSign", "CalipseCrossings", "CalipseNormalData", "CalipseSpecifications", "CalipseInteriorProbe", "CalipseEndpointGap", "CalipseRamp", "CalipseNormalizedLimit", "CalipseGain", "CalipseSpectralLaw", "CalipseEnvelope", "CalipseConstitutive", "CalipseReadings", "CalipseDecision"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "81a5d257c8e410db227a6665ed08f64fea08e997"
+
+[[lean_lib]]
+name = "AlternatingCorner"
+
+[[lean_lib]]
+name = "StatementAudit"
+
+[[lean_lib]]
+name = "RivalExclusion"
+
+[[lean_lib]]
+name = "FirstContact"
+
+[[lean_lib]]
+name = "BoundaryRealization"
+
+[[lean_lib]]
+name = "CaputoRational"
+
+[[lean_lib]]
+name = "HausdorffDual"
+
+[[lean_lib]]
+name = "IntervalCertificates"
+
+[[lean_lib]]
+name = "IntervalFactors"
+
+[[lean_lib]]
+name = "IntervalExternalFactors"
+
+[[lean_lib]]
+name = "IntervalQuadratics"
+
+[[lean_lib]]
+name = "MarkovLukacs"
+
+[[lean_lib]]
+name = "HausdorffCriterion"
+
+[[lean_lib]]
+name = "AtomicAggregation"
+
+[[lean_lib]]
+name = "SharpBoundary"
+
+[[lean_lib]]
+name = "MachineCheckedBoundary"
+
+[[lean_lib]]
+name = "BoundaryUniqueness"
+
+[[lean_lib]]
+name = "TargetPositivity"
+
+[[lean_lib]]
+name = "UniformSharp"
+
+[[lean_lib]]
+name = "CaputoExpBound"
+
+[[lean_lib]]
+name = "CaputoErfBound"
+
+[[lean_lib]]
+name = "CaputoPiBound"
+
+[[lean_lib]]
+name = "CaputoErfIdentity"
+
+[[lean_lib]]
+name = "CaputoMomentAssembly"
+
+[[lean_lib]]
+name = "CaputoBracket"
+
+[[lean_lib]]
+name = "CaputoUniformLink"
+
+[[lean_lib]]
+name = "CaputoVerified"
+
+[[lean_lib]]
+name = "CalipseTrace"
+
+[[lean_lib]]
+name = "CalipseExperiment"
+
+[[lean_lib]]
+name = "CalipseUniformRival"
+
+[[lean_lib]]
+name = "CalipseMatrix"
+
+[[lean_lib]]
+name = "CalipsePower"
+
+[[lean_lib]]
+name = "CalipseFive"
+
+[[lean_lib]]
+name = "CalipseSchur"
+
+[[lean_lib]]
+name = "CalipseFourData"
+
+[[lean_lib]]
+name = "CalipseLaws"
+
+[[lean_lib]]
+name = "CalipseExponential"
+
+[[lean_lib]]
+name = "CalipseUniformPlateau"
+
+[[lean_lib]]
+name = "CalipseEndpoint"
+
+[[lean_lib]]
+name = "CalipseProduct"
+
+[[lean_lib]]
+name = "CalipseMomentHull"
+
+[[lean_lib]]
+name = "CalipseScaledInputs"
+
+[[lean_lib]]
+name = "CalipseAudit"
+
+[[lean_lib]]
+name = "CalipseArbitraryCurve"
+
+[[lean_lib]]
+name = "CalipseFamilyData"
+
+[[lean_lib]]
+name = "CalipseNormalIntegral"
+
+[[lean_lib]]
+name = "CalipseProbeSign"
+
+[[lean_lib]]
+name = "CalipseCrossings"
+
+[[lean_lib]]
+name = "CalipseNormalData"
+
+[[lean_lib]]
+name = "CalipseSpecifications"
+
+[[lean_lib]]
+name = "CalipseInteriorProbe"
+
+[[lean_lib]]
+name = "CalipseEndpointGap"
+
+[[lean_lib]]
+name = "CalipseRamp"
+
+[[lean_lib]]
+name = "CalipseNormalizedLimit"
+
+[[lean_lib]]
+name = "CalipseGain"
+
+[[lean_lib]]
+name = "CalipseSpectralLaw"
+
+[[lean_lib]]
+name = "CalipseEnvelope"
+
+[[lean_lib]]
+name = "CalipseConstitutive"
+
+[[lean_lib]]
+name = "CalipseReadings"
+
+[[lean_lib]]
+name = "CalipseDecision"
