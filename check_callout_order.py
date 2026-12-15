@@ -2,8 +2,9 @@
 
 from pathlib import Path
 import re
+import sys
 
-source = Path(__file__).with_name("05_CALIPSE_FCAA_FAMILY.md")
+source = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("05_CALIPSE_FCAA_FAMILY.md")
 text = source.read_text()
 sections = re.findall(r"^## (\d+)\.", text, re.M)
 assert [int(i) for i in sections] == list(range(1, len(sections) + 1))

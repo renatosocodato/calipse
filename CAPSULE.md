@@ -1,6 +1,6 @@
 # CALIPSE reproducibility capsule
 
-The capsule accompanies *Calibration in Peak-Normalized Spectral Exclusion*. It contains the analytic inputs, Python scripts for the certificates and figures, Lean 4 definitions and proofs, the revised manuscript source, and the checks used for the private release. The mechanical source family comes from Moment Margin v1.0.0, commit `6ae39f500ee5ef03c9816a92eed8eb536ccb11f9`. The inputs needed below are included.
+The capsule accompanies *Calibration in Peak-Normalized Spectral Exclusion*. It contains the analytic inputs, Python scripts for the certificates and figures, Lean 4 definitions and proofs, the Technometrics manuscript, supplement, and reproducibility checks. The mechanical source family comes from Moment Margin v1.0.0, commit `6ae39f500ee5ef03c9816a92eed8eb536ccb11f9`. The inputs needed below are included.
 
 Check the release downloads with `shasum -a 256 -c SHA256SUMS`. Run the following commands from the extracted capsule root.
 
@@ -30,14 +30,16 @@ python3 -B verify_calibration_readouts.py | diff -u calibration_curve_readouts.j
 python3 -B revisao_lean/pressupostos/verify_assumptions.py | diff -u revisao_lean/pressupostos/independent_checks.json -
 ```
 
-Use Matplotlib for the figures, and Pandoc and XeLaTeX to render the manuscript. The supplied figure files also permit rendering before rerunning the plot scripts.
+Use Matplotlib for the figures. Pandoc, XeLaTeX, latexmk and Poppler build the Technometrics submission package. The supplied vector figures are also available for building the package.
 
 ```sh
 python3 -B plot_peak_information.py
 python3 -B plot_calibration_power.py
 python3 -B plot_design_limits.py
-sh render_calipse.sh
+python3 -B technometrics/build_submission.py
 ```
+
+The [Technometrics package](output/technometrics) contains the current anonymous manuscript and supplement, their LaTeX sources. Its anonymous replication ZIP verifies the Figure 1 power bounds and five-reading separation directly from rational reading enclosures, then regenerates the three figures. The source and full replay here also reproduce the analytic enclosures and the certificates behind Figures 2 and 3.
 
 All inputs are analytic. The power and risk figures apply to the stated measurement laws.
 

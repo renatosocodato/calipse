@@ -67,7 +67,8 @@ elab "#check_calipse_foundations" : command => do
     `Calipse.relative_box_mono, `Calipse.reference_figure_one_bounds, `Calipse.reference_sensitivity_power_levels,
     `Calipse.plotted_uniform_80_percent_sd, `Calipse.plotted_gaussian_80_percent_sd,
     `Calipse.additive_uniform_size, `Calipse.relative_uniform_size, `Calipse.gaussian_size,
-    `Calipse.collapsed_gap_forces_small_gain]
+    `Calipse.collapsed_gap_forces_small_gain, `Calipse.uniform_window_overlap_controls_size,
+    `Calipse.reference_uniform_window_margin]
   for name in roots do
     unless (← getEnv).contains name do
       throwError "Missing audited declaration {name}"

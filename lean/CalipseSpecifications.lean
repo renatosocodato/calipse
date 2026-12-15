@@ -22,6 +22,20 @@ theorem reference_plateau_constants :
     noisyFamilyCap 1 = 0.81189362 ∧ exactFamilyLo 1 = 0.80756776 := by
   constructor <;> rfl
 
+/-- The reference plateau enclosure suffices for the uniform-window
+overlap condition and for rounding the attained power to 43.49%. -/
+theorem reference_uniform_window_margin (p : ℝ)
+    (hp : exactFamilyLo 1 ≤ p) (hP : p ≤ exactFamilyHi 1) :
+    2*(noisyFamilyCap 1-p) ≤ (1/20 : ℝ)*(9999/10001) ∧
+      0.43485 < (1/20 : ℝ)+2*(1-p) ∧ (1/20 : ℝ)+2*(1-p) < 0.43495 := by
+  have hp0 : (0.80756776 : ℝ) ≤ p := hp
+  have hp1 : p ≤ (0.80756778 : ℝ) := hP
+  obtain ⟨hc, _⟩ := reference_plateau_constants
+  rw [hc]
+  constructor
+  · linarith
+  constructor <;> linarith
+
 /-- The same endpoint comparison applies to every admissible SD farther
 away from the threshold, by monotonicity of the calibration CDF. -/
 theorem gaussian_power_decreases_with_sd {p s₁ s₂ : ℝ} (z : ℝ)

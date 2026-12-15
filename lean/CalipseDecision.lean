@@ -54,6 +54,23 @@ theorem fixed_window_risk_of_expanded_cap {Ω ι : Type*} [MeasurableSpace Ω] (
   filter_upwards [coverage] with ω hw hrej
   exact (mono (cap (expanded_target_box hδ hδ' hrej.1 hw))).trans_lt hrej.2
 
+/-- The window-overlap penalty offsets growth of the null calibration tail.
+Here b is the inverse expansion ratio, and G bounds the increase at the
+edge of the expanded box. -/
+theorem uniform_window_overlap_controls_size {α b G t : ℝ}
+    (hα : 0 ≤ α) (hb : 0 < b) (ht : 0 ≤ t) (ht' : t ≤ 1) (hg : G ≤ α*b) :
+    ((1-t)/(1-(1-b)*t))*(α+G*t) ≤ α := by
+  have ht0 : 0 ≤ 1-t := sub_nonneg.mpr ht'
+  have hb' : 0 < 1-(1-b)*t := by
+    rcases eq_or_lt_of_le ht' with h | h
+    · simpa [h] using hb
+    · nlinarith [mul_nonneg hb.le ht]
+  have h₁ := mul_le_mul_of_nonneg_right hg ht
+  have h₂ := mul_le_mul_of_nonneg_left (add_le_add_left h₁ α) ht0
+  have h₃ : 0 ≤ (α*b*t)*t := mul_nonneg (mul_nonneg (mul_nonneg hα hb.le) ht) ht
+  rw [div_mul_eq_mul_div, div_le_iff₀ hb']
+  nlinarith only [h₂, h₃]
+
 /-- At zero trace error only a null with exactly the target means can
 enter the window. Its plateau bound is the one needed for exact attainment. -/
 theorem exact_trace_window_risk {Ω ι : Type*} [MeasurableSpace Ω] (m : Measure Ω)

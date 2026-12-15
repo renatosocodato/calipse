@@ -17,7 +17,7 @@ from plot_design_limits import (
     load_certificate,
     rounded_precision_interval,
 )
-from plot_peak_information import FOUR_READING_POWER_BOUNDS
+from plot_peak_information import ADDITIVE_CALIBRATION_HALF_WIDTH, FOUR_READING_POWER_BOUNDS, exact_rival
 
 
 def main():
@@ -43,7 +43,15 @@ def main():
         raise ValueError("Figure 3 must use the four-reading lower bound at widths up to 0.01%.")
     if TRACE_POWER_UPPER != expected_upper:
         raise ValueError("Figures 1 and 3 must share the same upper bound.")
+    _, plateau = exact_rival()
+    attained_power = 0.05 + (1 - plateau) / (2 * ADDITIVE_CALIBRATION_HALF_WIDTH)
+    if f"{attained_power:.2%}" != "43.49%":
+        raise ValueError("Figure 1 does not display the certified rounded optimum.")
     checks.extend([
+        "example : 2*(noisyFamilyCap 1-schurValue (fourK (familyReads 1)) (fourV (familyReads 1)))"
+        " ≤ (1/20 : ℝ)*(9999/10001) := "
+        "(reference_uniform_window_margin _ (exact_family_schur_bracket 1).1"
+        " (exact_family_schur_bracket 1).2).1",
         f"example : ({expected_first_lower} : ℝ) ≤ uniformTail 1 (1/4)"
         " (additiveCutoff (noisyFamilyCap 1) (1/4) (1/20)) := reference_figure_one_bounds.1",
         "example : uniformTail 1 (1/4) (additiveCutoff (exactFamilyLo 1) (1/4) (1/20))"
@@ -60,7 +68,7 @@ def main():
         source = Path(work) / "FigureBounds.lean"
         source.write_text("\n".join(checks) + "\n", encoding="utf-8")
         subprocess.run(["lake", "env", "lean", str(source)], cwd=ROOT / "lean", check=True)
-    print("Lean checked the Figure 1 bracket and Figure 3 widths, staircase and 18 SD endpoints.")
+    print("Lean checked the Figure 1 overlap margin and power bounds and the Figure 3 widths, staircase and 18 SD endpoints.")
 
 
 if __name__ == "__main__":
