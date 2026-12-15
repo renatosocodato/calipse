@@ -64,3 +64,5 @@ The gap in plateau remains the relevant physical contrast. Under additive error 
 ## Independent mathematical consultations
 
 GPT-6.2 Astra and Claude Fable 5.2 confirmed the proportional control, the attainment for exact traces and the conditioning argument over the composite null. Fable emphasized the use of the exact relative-noise compatibility interval in the Schur certificate. Both distinguished standard deviation from half-width for the Gaussian comparison. The table therefore keeps uniform laws and matches their half-widths at the target. Capsule · Astra · Fable
+
+The manuscript compares all three calibration laws at matched target SD in [Figure 1](05_CALIPSE_FCAA_FAMILY.md#power-curves-at-matched-calibration-precision).
