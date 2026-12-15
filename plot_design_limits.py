@@ -69,7 +69,7 @@ def precision_panel(ax):
             ax.plot(lo, y, marker=shape, ms=3.4, mfc=color, mec=color)
             ax.plot(hi, y, marker=shape, ms=3.4, mfc="white", mec=color, mew=0.95)
     ax.axvline(8, color="#627181", lw=0.75, ls=(0, (2, 3)), zorder=0)
-    ax.text(8.20, 2.31, "8% SD example", color="#384653", fontsize=7.6)
+    ax.text(8.20, 2.31, "8% SD", color="#384653", fontsize=7.6)
     ax.set(xlim=(3.25, 16.4), ylim=(-0.41, 2.52),
            xlabel="Calibration SD at target (% of plateau)",
            ylabel=r"Step scale $\kappa$", title="Calibration for 80% power")
